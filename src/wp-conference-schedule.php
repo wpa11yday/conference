@@ -1803,31 +1803,33 @@ function wpcs_get_video() {
 		$sign_src = ' data-youtube-sign-src="' . esc_attr( $sign_src ) . '"';
 	}
 	$holder = $sign_src ? '<div class="holder"><p><em>Space for positioning sign language player</em></p></div>' : '';
-	$vts    = ( current_user_can( 'edit_posts' ) && isset( $_GET['editor'] ) && 'vts' === $_GET['editor'] ) ? '<div id="able-vts"></div>' : '';
+	$vts    = ( current_user_can( 'edit_captions' ) || current_user_can( 'manage_options' ) && isset( $_GET['editor'] ) && 'vts' === $_GET['editor'] ) ? '<div id="able-vts"></div>' : '';
 
 	if ( 'true' === get_option( 'wpcs_videos_published' ) ) {
 		$show_videos = true;
 	} else {
 		$show_videos = ( current_user_can( 'edit_posts' ) ) ? true : false;
-		if ( $show_videos ) {
-			$vts = '<div id="able-vts"></div>';
-		}
 	}
 	if ( ! $show_videos ) {
 		return '';
+	}
+	$class = '';
+	// When VTS enabled, replace the holder with the VTS container.
+	if ( $vts ) {
+		$holder = $vts;
+		$class  = ' has-vts';
 	}
 
 	return '
 	<div class="wp-block-group alignwide wpad-video-player">
 		<h2>Session Video</h2>
-		<div class="video-wrapper">
+		<div class="video-wrapper' . $class . '">
 			<video id="able-player-' . get_the_ID() . '" data-heading-level="0" data-able-player data-transcript-div="able-player-transcript-' . get_the_ID() . '" preload="auto" poster="' . wpcs_get_poster() . '" data-youtube-id="' . wpcs_get_youtube() . '"' . $sign_src . '>
 				' . $subtitles . '
 			</video>
 			' . $holder . '
 		</div>
 		<div id="able-player-transcript-' . get_the_ID() . '"></div>
-		' . $vts . '
 		<div class="please-translate">
 			<p>
 				' . $translate . '

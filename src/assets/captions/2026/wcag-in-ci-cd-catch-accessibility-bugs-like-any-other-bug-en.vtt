@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:02.181 --> 00:00:05.460
-Narrator: WordPress Accessibility Day 2026.
+<v Narrator> WordPress Accessibility Day 2026.
 
 00:00:05.906 --> 00:00:12.437
 WCAG in CI/CD: Catch Accessibility
@@ -75,7 +75,7 @@ Don't forget to leave feedback.
 Go to wpaccessibility.day/2026/feedback.
 
 00:01:44.067 --> 00:01:47.765
-Welcome to WordPress
+<v Abigail Silva> Welcome to WordPress
 Accessibility Day 2026.
 
 00:01:48.092 --> 00:01:52.541
@@ -120,14 +120,14 @@ Use the chat to connect
 with other attendees.
 
 00:02:34.170 --> 00:02:34.789
-Hi, everyone.
+<v William Patton> Hi, everyone.
 
 00:02:35.054 --> 00:02:40.051
 I'm William Patton, software developer at
 Equalize Digital, and today I'm gonna be
 
 00:02:40.052 --> 00:02:46.868
-walking through, um, using WCAG in CI/CD,
+walking through using WCAG in CI/CD,
 catching accessibility bugs the same as
 
 00:02:46.869 --> 00:02:48.630
@@ -154,8 +154,8 @@ where we test the admin area and
 the output of a WordPress plugin.
 
 00:03:10.643 --> 00:03:15.396
-Um, I've used these patterns
-day-to-day at work, so I've packaged
+I've used these patterns day-to-day
+at work, so I've packaged
 
 00:03:15.409 --> 00:03:19.026
 these up into reusable systems and
@@ -180,7 +180,7 @@ It depends on someone
 actually remembering to do it.
 
 00:03:39.182 --> 00:03:44.723
-Um, it quite often feels as if it is
+It quite often feels as if it is
 specialist work, something only an
 
 00:03:45.110 --> 00:03:46.976
@@ -203,7 +203,7 @@ Usually spotted by someone visiting
 your website, using your plugin, or
 
 00:04:04.885 --> 00:04:06.792
-just browsing around the, the internet.
+just browsing around the internet.
 
 00:04:07.119 --> 00:04:10.011
 Not usually spotted by
@@ -215,7 +215,7 @@ ignored accessibility, been negligent.
 
 00:04:15.916 --> 00:04:19.793
 It's because the testing's manual
-and treat like specialist knowledge
+and treated like specialist knowledge
 
 00:04:19.841 --> 00:04:22.005
 no one on the team actually has.
@@ -248,15 +248,15 @@ triggers the CI to run.
 
 00:04:48.984 --> 00:04:54.982
 CI builds and puts the changes where it
-needs to be, um, so that it can be tested.
+needs to be so that it can be tested.
 
 00:04:55.964 --> 00:04:58.719
 The scan runs against
 that build from the PR.
 
 00:04:59.378 --> 00:05:04.058
-Results, results get written into
-some form of a report, and in the
+Results get written into some
+form of a report, and in the
 
 00:05:04.058 --> 00:05:07.534
 end, branch protection decides whether
@@ -286,7 +286,7 @@ you ever even have to publish your
 code for anyone else to see it.
 
 00:05:30.527 --> 00:05:35.522
-Um, the demos that we'll show later run
+The demos that we'll show later run
 against real GitHub, but the same checks
 
 00:05:35.522 --> 00:05:39.219
@@ -294,7 +294,7 @@ would work on your laptop, your work
 machine, wherever you build your things.
 
 00:05:39.989 --> 00:05:45.155
-Um, public repos on GitHub have a pretty
+Public repos on GitHub have a pretty
 generous amount of runner minutes.
 
 00:05:45.308 --> 00:05:49.782
@@ -322,15 +322,15 @@ So this first one is the scan action,
 and underneath it is just Playwright.
 
 00:06:14.522 --> 00:06:18.476
-Um, most people might… who've done
-any end-to-end testing before will be
+Most people might… who've done any
+end-to-end testing before will be
 
 00:06:18.476 --> 00:06:20.506
 very familiar with how Playwright works.
 
 00:06:20.849 --> 00:06:25.289
-Um, but in this configuration, you
-just give it a list of URLs, each one
+But in this configuration, you just
+give it a list of URLs, each one
 
 00:06:25.289 --> 00:06:27.551
 gets opened in a real headless browser.
@@ -351,11 +351,11 @@ all of axe-core's results into one package
 set that can be processed later on.
 
 00:06:45.340 --> 00:06:49.866
-Um, so that raw output is what
+So that raw output is what
 the next two actions get fed.
 
 00:06:50.128 --> 00:06:55.034
-Um, and just to be upfront about this
+And just to be upfront about this
 action, this is the simple option.
 
 00:06:55.433 --> 00:06:58.936
@@ -367,11 +367,11 @@ It doesn't handle logging in, clicking
 run, performing any interactions
 
 00:07:03.498 --> 00:07:08.275
-whatsoever, um, which might not be what
+whatsoever, which might not be what
 you need for your development flow.
 
 00:07:08.593 --> 00:07:12.438
-Um, I do have a demo on a WordPress
+I do have a demo on a WordPress
 site that where you would write your
 
 00:07:12.438 --> 00:07:16.787
@@ -393,8 +393,7 @@ They both do similar things, but
 they have different forms of output.
 
 00:07:29.192 --> 00:07:31.668
-Um, both of these are
-technically optional.
+Both of these are technically optional.
 
 00:07:31.899 --> 00:07:33.317
 The gate still works without them.
@@ -411,8 +410,8 @@ But these two actions are what
 make the findings actually usable.
 
 00:07:40.811 --> 00:07:46.868
-Um, they take the raw scan results
-from axe-core, and they do two things.
+They take the raw scan results from
+axe-core, and they do two things.
 
 00:07:46.907 --> 00:07:50.902
 The first one is they generate a
@@ -431,8 +430,7 @@ They don't have to dig
 through the raw results.
 
 00:08:02.139 --> 00:08:05.126
-Um, the second one is
-an HTML report action.
+The second one is an HTML report action.
 
 00:08:05.435 --> 00:08:09.955
 It generates an HTML report that
@@ -443,15 +441,15 @@ You can give this to someone who
 might not be on GitHub day-to-day,
 
 00:08:13.969 --> 00:08:19.705
-might not be using, um, your CI or
-your CD day-to-day, like a designer,
+might not be using your CI or your
+CD day-to-day, like a designer,
 
 00:08:19.926 --> 00:08:23.277
 project manager, or whoever else
 needs to see what the results are.
 
 00:08:23.878 --> 00:08:26.301
-Um, you can skip adding these actions.
+You can skip adding these actions.
 
 00:08:26.356 --> 00:08:29.342
 You will still get the pass and the
@@ -465,8 +463,7 @@ check failed, but with these reports,
 you can actually show people why.
 
 00:08:37.745 --> 00:08:43.512
-So we do have two
-different sites, um, here.
+So we do have two different sites here.
 
 00:08:43.583 --> 00:08:45.891
 So we have a simple one,
@@ -492,12 +489,12 @@ see when we fix it, the deploy actually
 getting changed and becoming live.
 
 00:09:07.004 --> 00:09:12.038
-Um, we also have another site that
-is the test bed for a notice plugin.
+We also have another site that is
+the test bed for a notice plugin.
 
 00:09:12.844 --> 00:09:18.460
-Um, most people who are building
-plugins are gonna have, um, a
+Most people who are building
+plugins are gonna have a
 
 00:09:18.460 --> 00:09:22.572
 staging site somewhere, and they are
@@ -519,8 +516,8 @@ blocked by any of the actual theme
 issues or other website content issues.
 
 00:09:40.050 --> 00:09:44.119
-Um, uh, before we break anything,
-um, I do wanna point out that in the
+Before we break anything, I
+do wanna point out that in the
 
 00:09:44.119 --> 00:09:46.221
 report, we have a breakdown of personas.
@@ -534,7 +531,7 @@ services, and they're used across
 all UK government services.
 
 00:09:55.152 --> 00:10:00.263
-Um, they're not just simulations of
+They're not just simulations of
 people, they're a planning tool for
 
 00:10:00.268 --> 00:10:04.556
@@ -554,15 +551,15 @@ So we have high coverage
 for Ashley and Ron.
 
 00:10:17.107 --> 00:10:20.929
-Ashley r- uses a screen reader
-and requires good page semantics.
+Ashley uses a screen reader and
+requires good page semantics.
 
 00:10:21.462 --> 00:10:24.597
-Um, Ron needs large text and simple form.
+Ron needs large text and simple form.
 
 00:10:25.747 --> 00:10:29.188
-Um, we have good coverage
-for Claudia and Christopher.
+We have good coverage for
+Claudia and Christopher.
 
 00:10:29.439 --> 00:10:33.681
 Claudia uses a magnifier and
@@ -577,7 +574,7 @@ Christopher navigates primarily with
 keyboard, but also with speech input.
 
 00:10:43.073 --> 00:10:46.683
-Um, there is only moderate
+There is only moderate
 coverage for Simone and Saleem.
 
 00:10:47.214 --> 00:10:51.854
@@ -588,8 +585,7 @@ structure on the page so that she
 can navigate around and find herself.
 
 00:10:54.114 --> 00:10:59.170
-Um, Saleem needs, Saleem needs
-captions and ways to contact
+Saleem needs captions and ways to contact
 
 00:10:59.176 --> 00:11:00.943
 people that are not audio-based.
@@ -613,7 +609,7 @@ And the handoff here is if you
 have one label violation on a page,
 
 00:11:21.502 --> 00:11:25.086
-it actually becomes impact screen
+it actually becomes impacts screen
 reader and speech input users,
 
 00:11:25.384 --> 00:11:27.263
@@ -629,15 +625,15 @@ why something is important.
 
 00:11:36.475 --> 00:11:43.437
 So in CI, we have workflows, and this
-is the, the file that's actually gonna
+is the file that's actually gonna
 
 00:11:43.528 --> 00:11:47.305
 do the bulk of the work for us, where
 we'll configure all of our setup.
 
 00:11:47.877 --> 00:11:54.551
-So we have, um, four mechanics
-specifically on this one, um, or four
+So we have four mechanics
+specifically on this one or four
 
 00:11:54.555 --> 00:11:56.237
 mechanics that matter in the workflow.
@@ -666,7 +662,7 @@ we have set, and then fail when the
 checks actually discover problems.
 
 00:12:23.355 --> 00:12:28.964
-So the, the fail at the end is the gate
+So the fail at the end is the gate
 that decides whether something is gonna
 
 00:12:28.973 --> 00:12:30.970
@@ -698,7 +694,7 @@ error set to true, so that if this fails,
 it will still move on to the report step.
 
 00:12:57.516 --> 00:13:00.756
-Um, the reporting, aggregating, and
+The reporting, aggregating, and
 uploading for the artifacts would
 
 00:13:00.756 --> 00:13:05.062
@@ -706,8 +702,7 @@ never happen if any of the prior
 steps failed in default configuration.
 
 00:13:05.690 --> 00:13:10.362
-So that the, the scan
-action will always run.
+So that the scan action will always run.
 
 00:13:10.548 --> 00:13:16.165
 The report actions will also always run,
@@ -717,8 +712,8 @@ and at the end, based on the initial
 scan, is when the fail is determined.
 
 00:13:19.309 --> 00:13:24.760
-Um, there… This, this workflow here
-shows the simple one with the axe
+This workflow here shows
+the simple one with the axe
 
 00:13:24.772 --> 00:13:28.656
 scan action, but it looks much the
@@ -732,7 +727,7 @@ first step will actually be
 calling Playwright specifically.
 
 00:13:34.264 --> 00:13:38.094
-Uh, when you call that, you will need to
+When you call that, you will need to
 configure it yourself, drive it yourself,
 
 00:13:38.152 --> 00:13:39.960
@@ -746,11 +741,11 @@ So when I'm doing these scans, I break
 things into three separate groups.
 
 00:13:49.731 --> 00:13:53.360
-First off, the, the site itself,
-which are generally the public pages,
+First off, the site itself, which
+are generally the public pages,
 
 00:13:53.901 --> 00:13:57.258
-um, potentially different states for
+Potentially different states for
 those pages and the more advanced
 
 00:13:57.259 --> 00:14:02.072
@@ -758,14 +753,14 @@ use cases, like different appearances
 when someone's logged in, if there's
 
 00:14:02.072 --> 00:14:06.615
-modals, how to scan it when the module
+modals, how to scan it when the modal
 is open, or any other interaction
 
 00:14:06.623 --> 00:14:08.006
 that user might be able to reach.
 
 00:14:08.957 --> 00:14:12.574
-Um, there's also core pages, which,
+There's also core pages, which,
 you know, stock WordPress screens.
 
 00:14:12.639 --> 00:14:16.446
@@ -792,7 +787,7 @@ settings pages, setup wizard, custom
 dashboard widgets, anything that you…
 
 00:14:36.017 --> 00:14:40.966
-a logged in user has to, uh, make use of
+a logged in user has to make use of
 while they're logged into the admin area.
 
 00:14:41.413 --> 00:14:46.421
@@ -807,8 +802,8 @@ logins and tackle any of this.
 So let's break some things.
 
 00:14:55.752 --> 00:15:01.563
-Um, so first we'll start with the,
-the simpler site, and let me just
+So first we'll start with the
+simpler site, and let me just
 
 00:15:02.168 --> 00:15:10.034
 switch to my browser, and I will
@@ -826,8 +821,8 @@ images, general marketing speak, and some
 content here at the end in the footer.
 
 00:15:23.738 --> 00:15:27.622
-So this, you know, is a,
-is a fairly simple site.
+So this, you know, is
+a fairly simple site.
 
 00:15:28.113 --> 00:15:32.388
 There's nothing here that
@@ -889,12 +884,12 @@ So if we take a quick look in my IDE.
 Yeah.
 
 00:16:32.052 --> 00:16:36.707
-So here, here in my IDE, we have
-the holiday pre-orders are open
+So here in my IDE, we have the
+holiday pre-orders are open
 
 00:16:36.708 --> 00:16:40.233
-text, the same text we saw on
-GitHub where the, the diff was.
+text, the same text we saw
+on GitHub where the diff was.
 
 00:16:40.591 --> 00:16:43.769
 And if we take a look at the
@@ -943,7 +938,7 @@ Or without that text after the hero, this
 is what's live on the website right now.
 
 00:17:32.657 --> 00:17:38.368
-And, and this tab is what I'm trying to
+And this tab is what I'm trying to
 get merged via the PR, but this is too
 
 00:17:38.774 --> 00:17:40.858
@@ -995,8 +990,8 @@ But out of the seven
 personas, these four users.
 
 00:18:33.600 --> 00:18:43.470
-And, um, as an artifact for this check,
-we have some, um, attached zip files.
+And as an artifact for this check,
+we have some attached zip files.
 
 00:18:43.532 --> 00:18:46.550
 If we were to download these,
@@ -1022,7 +1017,7 @@ This is the actual error, and this
 is a file that is self-contained.
 
 00:19:04.928 --> 00:19:10.216
-You can share this with, um, anyone
+You can share this with anyone
 else on your team, any PM, anyone.
 
 00:19:10.874 --> 00:19:19.269
@@ -1033,7 +1028,7 @@ we look at the main page of this
 PR, the merge button is blocked.
 
 00:19:23.182 --> 00:19:28.982
-So what w- I'm actually gonna do right
+So what I'm actually gonna do right
 now is I'm gonna fix this in my IDE.
 
 00:19:31.685 --> 00:19:36.296
@@ -1053,7 +1048,7 @@ Click and save.
 
 00:19:48.973 --> 00:19:59.856
 Open my commit panel, commit this,
-and darken gray for formal banner.
+and darken gray for promo banner.
 
 00:20:00.918 --> 00:20:02.409
 I'm gonna commit that change.
@@ -1069,12 +1064,12 @@ go back and look on the browser.
 If I refresh this get page
 
 00:20:22.273 --> 00:20:28.654
-We should see another… Oh, uh,
-that, so this is actually another PR.
+We should see another… Oh, that,
+so this is actually another PR.
 
 00:20:29.230 --> 00:20:33.750
 So I'll open the PR, which is very
-similar to the, the holiday thing, so
+similar to the holiday thing, so
 
 00:20:41.694 --> 00:20:43.702
 So I've opened this PR.
@@ -1106,11 +1101,11 @@ those pages with axe-core.
 
 00:21:10.828 --> 00:21:14.845
 Now, this step takes a
-few seconds per, per page.
+few seconds per page.
 
 00:21:14.893 --> 00:21:20.777
-That has already completed, so now
-this, um, CI run has completed.
+That has already completed, so
+now this CI run has completed.
 
 00:21:21.076 --> 00:21:26.537
 If I go to the summary page again, we have
@@ -1165,8 +1160,8 @@ be able to see this live on the website.
 Running the scan step now.
 
 00:22:31.523 --> 00:22:34.353
-Look, it looks like it takes a
-f- maybe four or five seconds
+Look, it looks like it takes
+maybe four or five seconds
 
 00:22:34.353 --> 00:22:36.189
 per page for this thing.
@@ -1190,7 +1185,7 @@ because this is a very small static site.
 It just contains HTML.
 
 00:23:00.082 --> 00:23:04.281
-And if, if you've used GitHub
+And if you've used GitHub
 CI before, all of this will
 
 00:23:04.282 --> 00:23:06.119
@@ -1216,14 +1211,14 @@ break the alignment, but that's
 not an accessibility problem.
 
 00:23:23.875 --> 00:23:28.339
-That's, um, passing now for contrast.
+That's passing now for contrast.
 
 00:23:28.352 --> 00:23:29.669
 Contrast was the issue before.
 
 00:23:30.855 --> 00:23:37.004
-So, um, let's talk a, a little bit
-about what actually just happened here.
+So let's talk a little bit about
+what actually just happened here.
 
 00:23:37.241 --> 00:23:39.343
 So I was able to merge the PR.
@@ -1243,21 +1238,20 @@ looking, I was unable to merge
 the PR when the check had failed.
 
 00:23:54.673 --> 00:24:00.609
-So what causes that is,
-um, branch protections.
+So what causes that is branch protections.
 
 00:24:00.840 --> 00:24:02.941
-So if we go back to the, the deck.
+So if we go back to the deck.
 
 00:24:03.043 --> 00:24:09.430
-So, um, branch protections actually, um-
+So branch protections actually-
 
 00:24:11.796 --> 00:24:17.563
 So what they do is you configure the
 branch that you want to only be mergeable
 
 00:24:17.563 --> 00:24:22.109
-into based on, um, a specific CI check.
+into based on a specific CI check.
 
 00:24:22.411 --> 00:24:26.676
 So failed checks equals merge
@@ -1267,23 +1261,23 @@ button is disabled, so it catches
 the regression in the specific PR.
 
 00:24:29.497 --> 00:24:36.009
-Um, it, you know, blocks on failure
+It, you know, blocks on failure
 and only allows the merge button
 
 00:24:36.021 --> 00:24:38.414
 to be even clicked when it passes.
 
 00:24:38.691 --> 00:24:44.116
-So, um, there's a second type of
-branch protection, which requires the
+So there's a second type of branch
+protection, which requires the
 
 00:24:44.117 --> 00:24:51.533
-branch to be updated to the, um, to
-the latest copy of the target branch.
+branch to be updated to the
+latest copy of the target branch.
 
 00:24:51.577 --> 00:24:56.495
-So what that enforces is, um,
-that your code integrates with
+So what that enforces is that
+your code integrates with
 
 00:24:56.617 --> 00:25:00.764
 other people's code fine without
@@ -1306,7 +1300,7 @@ Now, I'm not gonna show the branch
 protection right now because that
 
 00:25:19.823 --> 00:25:24.162
-differs per repo and per, um, user.
+differs per repo and per user.
 
 00:25:24.465 --> 00:25:28.984
 So… But know that you have to
@@ -1320,7 +1314,7 @@ Otherwise, the gate
 doesn't function at all.
 
 00:25:36.221 --> 00:25:41.380
-Um, so I guess I skipped ahead a little
+So I guess I skipped ahead a little
 bit and I already fixed something and
 
 00:25:41.385 --> 00:25:43.861
@@ -1334,13 +1328,13 @@ at the more complex example.
 So I need to pull up my IDE again
 
 00:25:58.139 --> 00:26:00.825
-Um, if we look, uh
+If we look…
 
 00:26:02.925 --> 00:26:04.150
 This page here.
 
 00:26:04.737 --> 00:26:10.706
-So, um, when you're using a more
+So when you're using a more
 complex Playwright driver, you
 
 00:26:10.706 --> 00:26:14.616
@@ -1352,8 +1346,7 @@ This will all be available on the
 GitHub repo for this demo plugin.
 
 00:26:19.109 --> 00:26:26.541
-Um, so it… the… A, a single file
-is basically, this targets file, is
+So a single file, this targets file, is
 
 00:26:26.544 --> 00:26:30.185
 basically where you configure all
@@ -1382,8 +1375,8 @@ So we have this configured with
 states, and if we go to the state,
 
 00:26:57.583 --> 00:27:02.237
-um, in this interactions file,
-we can see that this state is…
+In this interactions file, we
+can see that this state is…
 
 00:27:02.302 --> 00:27:05.429
 It finds the button to open the modal.
@@ -1435,7 +1428,7 @@ requires authentication to get in.
 
 00:27:52.484 --> 00:27:58.082
 So this is actually really quite
-easy to do with, um, Playwright.
+easy to do with Playwright.
 
 00:27:58.218 --> 00:28:01.860
 So if we have a look at the function
@@ -1467,8 +1460,8 @@ Everything that is needed to
 test backend pages on a website.
 
 00:28:33.265 --> 00:28:39.708
-Now, we can have a quick look
-at this, um, test website.
+Now, we can have a quick
+look at this test website.
 
 00:28:39.958 --> 00:28:41.296
 If I load this up.
@@ -1477,7 +1470,7 @@ If I load this up.
 Pull over the browser.
 
 00:28:45.025 --> 00:28:49.003
-So this is the, the test website, and
+So this is the test website, and
 this is a fully built-out website.
 
 00:28:49.054 --> 00:28:50.925
@@ -1512,7 +1505,7 @@ and this modal has a form in it.
 Press the button.
 
 00:29:20.134 --> 00:29:24.387
-Um, and typically, most scanners will
+And typically, most scanners will
 scan this page in this default state.
 
 00:29:24.590 --> 00:29:27.768
@@ -1544,8 +1537,8 @@ This icon also doesn't
 have an alt text on it.
 
 00:29:51.062 --> 00:29:54.368
-Um, if I were to click on this
-button, which is an icon-only button,
+If I were to click on this button,
+which is an icon-only button,
 
 00:29:54.675 --> 00:29:58.504
 same as the submit button in the
@@ -1560,18 +1553,18 @@ These are visible only,
 but not associated.
 
 00:30:03.494 --> 00:30:12.818
-So this form and also the, um- The
-notice bar on the page has a lot of
+So this form and also the notice
+bar on the page has a lot of
 
 00:30:12.818 --> 00:30:15.253
-accessibility issues in, in general.
+accessibility issues in general.
 
 00:30:16.117 --> 00:30:19.223
-Um, and, and I've made them on purpose.
+And I've made them on purpose.
 
 00:30:19.321 --> 00:30:25.156
-If we have a look on GitHub, um,
-in the job summary for the branch
+If we have a look on GitHub in
+the job summary for the branch
 
 00:30:25.168 --> 00:30:30.224
 where everything fails, we again
@@ -1598,7 +1591,7 @@ It also passes.
 So both of the core pages pass.
 
 00:30:42.635 --> 00:30:45.591
-Um, but we have a settings
+But we have a settings
 page in the back end.
 
 00:30:46.019 --> 00:30:49.891
@@ -1624,19 +1617,19 @@ Most scanners wouldn't be
 catching this problem here.
 
 00:31:06.566 --> 00:31:08.512
-Um, and here's the summary.
+And here's the summary.
 
 00:31:08.512 --> 00:31:11.168
 It breaks it down, which
 page has which issue.
 
 00:31:11.828 --> 00:31:17.984
-Again, which, um, user is affected
+Again, which user is affected
 by which of these problems.
 
 00:31:18.817 --> 00:31:22.710
-And, um, if we take a look at
-the report, the report actually
+And if we take a look
+at the report actually
 
 00:31:22.712 --> 00:31:23.721
 looks a little bit different.
@@ -1654,7 +1647,7 @@ So we can group these by URL and see which
 problem failed on that individual page.
 
 00:31:42.748 --> 00:31:46.124
-Um, we can also break it down by
+We can also break it down by
 group, see all the violations.
 
 00:31:46.192 --> 00:31:48.631
@@ -1676,11 +1669,11 @@ Claudia, four rules,
 seventeen elements, et cetera.
 
 00:32:00.009 --> 00:32:08.003
-Every user has the breakdown of what
-affects them based on each of, each
+Every user has the breakdown of
+what affects them based on each
 
 00:32:08.004 --> 00:32:11.707
-of the, the violations that were
+of the violations that were
 discovered across the entire scan.
 
 00:32:12.425 --> 00:32:15.803
@@ -1697,8 +1690,7 @@ This is the live version of the website.
 It does not have problems.
 
 00:32:23.279 --> 00:32:30.620
-Um, I will quickly log
-in to the admin area
+I will quickly log in to the admin area
 
 00:32:34.967 --> 00:32:36.259
 Oh, that one
@@ -1727,13 +1719,13 @@ looking at right now does not have issues.
 
 00:33:07.152 --> 00:33:12.230
 On the staging site, there is
-issues on that, that page, and we
+issues on that page, and we
 
 00:33:12.230 --> 00:33:14.007
-have caught them a- in the scan.
+have caught them in the scan.
 
 00:33:15.385 --> 00:33:18.187
-If we have a, a very quick look at-
+If we have a very quick look at-
 
 00:33:21.605 --> 00:33:25.652
 This failure, and we look
@@ -1751,10 +1743,10 @@ You can't really tell from the
 code while you're writing the code.
 
 00:33:38.928 --> 00:33:42.120
-It might, might legitimately seem fine.
+It might legitimately seem fine.
 
 00:33:42.726 --> 00:33:48.986
-So the blocker here as the, the CI check
+So the blocker here as the CI check
 gate is the thing that saves you from
 
 00:33:48.986 --> 00:33:52.373
@@ -1775,8 +1767,8 @@ customer's website, so all
 you care about is your plugin.
 
 00:34:03.912 --> 00:34:07.322
-So we have the staging site
-that, uh, has deployed to.
+So we have the staging
+site that has deployed to.
 
 00:34:07.854 --> 00:34:09.360
 This site has been scanned.
@@ -1786,18 +1778,17 @@ Issues have been found, and
 you cannot merge this PR out.
 
 00:34:15.789 --> 00:34:21.207
-So let's quickly swap
-back to the, the deck.
+So let's quickly swap back to the deck.
 
 00:34:23.641 --> 00:34:28.018
 So the required checks actually
 gate the merge, which is what we
 
 00:34:28.024 --> 00:34:29.980
-were just, uh, just looking at.
+were just looking at.
 
 00:34:30.677 --> 00:34:36.176
-So Yeah, so you open a PR, the
+So yeah, so you open a PR, the
 CI gate runs, the scan fails,
 
 00:34:36.245 --> 00:34:37.375
@@ -1815,7 +1806,7 @@ Now, that is enforced at
 the branch protection level.
 
 00:34:45.852 --> 00:34:51.634
-Um, and so on the WordPress site, same
+And so on the WordPress site, same
 gate, but it's a little bit different.
 
 00:34:51.672 --> 00:34:55.471
@@ -1823,7 +1814,7 @@ So after the branch gets opened,
 it actually deploys it to staging.
 
 00:34:56.520 --> 00:35:00.058
-Um, this is where it actually
+This is where it actually
 scans on the staging site.
 
 00:35:00.114 --> 00:35:03.078
@@ -1836,11 +1827,10 @@ So check went red.
 You can no longer click that merge button.
 
 00:35:08.211 --> 00:35:11.176
-Um, there's als- you can also
-potentially gate the release.
+You can also potentially gate the release.
 
 00:35:11.462 --> 00:35:14.705
-Uh, I don't have an example here because
+I don't have an example here because
 this plugin isn't available anywhere,
 
 00:35:14.705 --> 00:35:19.777
@@ -1860,7 +1850,7 @@ Things that we can catch automatically
 with axe-core is missing labels, alt
 
 00:35:34.151 --> 00:35:39.701
-text, contrast problems, um, keyboard
+text, contrast problems, keyboard
 reachability, structural ARIA issues,
 
 00:35:40.167 --> 00:35:43.557
@@ -1886,8 +1876,7 @@ have a human do the checking, so…
 Automation catches structural issues.
 
 00:36:03.727 --> 00:36:06.153
-Accessibility is, uh,
-much broader than that.
+Accessibility is much broader than that.
 
 00:36:06.174 --> 00:36:10.263
 You do still need manual testing
@@ -1929,7 +1918,7 @@ checks and ignore them, which that means
 they're not gonna be useful for anyone.
 
 00:36:44.852 --> 00:36:48.732
-Um, Configured does not mean conformant.
+Configured does not mean conformant.
 
 00:36:48.825 --> 00:36:52.212
 So a green check means that
@@ -1943,7 +1932,7 @@ we didn't check heading order
 because it's a best practice.
 
 00:36:57.098 --> 00:37:00.906
-Um, placeholders pass the accessibility
+Placeholders pass the accessibility
 name check, but you might wanna enforce
 
 00:37:00.917 --> 00:37:03.337
@@ -1976,16 +1965,16 @@ So here's three things that I
 hope you get to leave here with.
 
 00:37:29.980 --> 00:37:34.337
-First off, in the repos, there is several
-workflows for you to s- uh, learn from.
+First off, in the repos, there is
+several workflows for you to learn from.
 
 00:37:34.884 --> 00:37:38.604
 Take the pattern, adapt it to what
 your stack looks like, run it.
 
 00:37:39.647 --> 00:37:44.517
-Um, the gate, the required
-accessibility checks that block merge
+The gate, the required accessibility
+checks that block merge
 
 00:37:44.529 --> 00:37:48.808
 from production, that has to be set
@@ -1999,7 +1988,7 @@ without being configured.
 And the cost here.
 
 00:37:53.676 --> 00:37:55.732
-E-everything is free to run locally.
+Everything is free to run locally.
 
 00:37:56.118 --> 00:38:00.259
 GitHub action minutes are pretty
@@ -2009,8 +1998,8 @@ generous on public repos, and private
 repos draw from paid plan minutes.
 
 00:38:02.917 --> 00:38:06.607
-Um, if you already have private
-repos and a paid plan, you're already
+If you already have private repos
+and a paid plan, you're already
 
 00:38:06.609 --> 00:38:07.844
 paying for what this costs you.
@@ -2022,8 +2011,8 @@ So yeah.
 Thanks for watching.
 
 00:38:10.787 --> 00:38:14.968
-Um, everything you've seen here
-is public websites, public demos.
+Everything you've seen here is
+public websites, public demos.
 
 00:38:15.058 --> 00:38:16.256
 All the actions are public.
@@ -2035,11 +2024,11 @@ All the code's public.
 Feel free to take a look.
 
 00:38:19.366 --> 00:38:24.623
-Um, you can contact me on X, GitHub,
-my website, and you can have a look at
+You can contact me on X, GitHub, my
+website, and you can have a look at
 
 00:38:24.627 --> 00:38:27.415
-all of, all of these repos as you want.
+all of these repos as you want.
 
 00:38:27.694 --> 00:38:30.613
 So, you know, use it in your projects.
@@ -2061,17 +2050,17 @@ Thanks for watching.
 I will catch you later.
 
 00:38:43.341 --> 00:38:45.241
-Thank you so much, William.
+<v Abigail Silva> Thank you so much, William.
 
 00:38:45.241 --> 00:38:50.125
 You definitely know your information,
-um, and it definitely came across very,
+and it definitely came across very,
 
 00:38:50.143 --> 00:38:52.503
 very clearly to our audience here.
 
 00:38:52.929 --> 00:38:57.491
-Um, just a friendly reminder for
+Just a friendly reminder for
 our attendees, if you have any
 
 00:38:57.491 --> 00:39:00.637
@@ -2079,21 +2068,21 @@ questions that you would like to ask
 William, now is the time to do it.
 
 00:39:00.967 --> 00:39:04.761
-Uh, if you haven't already added those
+If you haven't already added those
 questions to the Q&A, go ahead and take a
 
 00:39:04.761 --> 00:39:07.743
 few minutes to write your questions down.
 
 00:39:08.191 --> 00:39:14.074
-And, um, with that said, William,
+And with that said, William,
 I am probably gonna give you
 
 00:39:14.087 --> 00:39:16.769
 the hardest question first.
 
 00:39:16.779 --> 00:39:18.645
-So, um, here we go.
+So here we go.
 
 00:39:18.654 --> 00:39:18.857
 That was hard.
@@ -2106,14 +2095,14 @@ So our attendees wanna know,
 what is your favorite sandwich?
 
 00:39:26.384 --> 00:39:29.636
-I, I, I like just the simple
+<v William Patton> I like just the simple
 cheese and ham sandwich.
 
 00:39:30.683 --> 00:39:31.119
-Ah.
+<v Abigail Silva> Ah.
 
 00:39:31.199 --> 00:39:32.020
-That's nice and easy.
+<v William Patton> That's nice and easy.
 
 00:39:32.820 --> 00:39:34.416
 Make it most days.
@@ -2123,7 +2112,7 @@ I'm always within reach
 to the kitchen, so yeah.
 
 00:39:39.354 --> 00:39:39.697
-Yeah.
+<v Abigail Silva> Yeah.
 
 00:39:39.697 --> 00:39:42.469
 And if any of our attendees
@@ -2133,15 +2122,15 @@ wanna write their favorite
 sandwich in the chat, go for it.
 
 00:39:45.002 --> 00:39:48.293
-Um, all right, so some more questions
+All right, so some more questions
 that came through for you as you were
 
 00:39:48.295 --> 00:39:50.268
 giving your presentation, William.
 
 00:39:50.517 --> 00:39:55.524
-Um, when it came to you running the
-accessibility check, um, at that
+When it came to you running
+the accessibility check at that
 
 00:39:55.534 --> 00:40:00.892
 time… So when you were running the
@@ -2151,21 +2140,15 @@ accessibility check, does the check
 take place prior to executing the
 static and dynamic vulnerability scans?
 
-00:40:09.350 --> 00:40:09.550
-Um
-
 00:40:12.416 --> 00:40:13.495
 Interesting question.
 
 00:40:14.104 --> 00:40:21.425
-Um, g- m- I'm not entirely sure what they
-mean by the static vulnerability scans.
-
-00:40:22.796 --> 00:40:23.352
-Um-
+I'm not entirely sure what they mean
+by the static vulnerability scans.
 
 00:40:26.592 --> 00:40:27.573
-That's okay.
+<v Abigail Silva> That's okay.
 
 00:40:27.581 --> 00:40:29.735
 We can move on to our next question.
@@ -2175,7 +2158,7 @@ Yeah.
 
 00:40:29.811 --> 00:40:34.537
 It's okay to not always have an
-answer to, um, things that are being
+answer to things that are being
 
 00:40:34.549 --> 00:40:38.135
 asked, and we can always follow
@@ -2189,13 +2172,13 @@ that you use JetBrains.
 Is that your primary IDE these days?
 
 00:40:46.334 --> 00:40:46.831
-Yes.
+<v William Patton> Yes.
 
 00:40:46.841 --> 00:40:49.591
 So JetBrains is what I use day-to-day.
 
 00:40:50.079 --> 00:40:54.446
-Um, Steve, my boss, would love
+Steve, my boss, would love
 for me to swap to VS Code,
 
 00:40:54.503 --> 00:40:57.040
@@ -2205,7 +2188,7 @@ but it's hard to swap IDEs.
 JetBrains is what I'm used to.
 
 00:40:59.151 --> 00:41:02.909
-But a- all of the IDEs are
+But all of the IDEs are
 basically capable of doing
 
 00:41:02.909 --> 00:41:04.212
@@ -2216,21 +2199,21 @@ I don't think any IDE
 gives anyone a benefit.
 
 00:41:10.334 --> 00:41:10.971
-Yeah.
+<v Abigail Silva> Yeah.
 
 00:41:10.986 --> 00:41:13.413
 Great, great feedback there as well.
 
 00:41:13.870 --> 00:41:14.996
-Um, let's see.
+Let's see.
 
 00:41:14.997 --> 00:41:18.317
 Let's take a look at some of our
 other questions that came through.
 
 00:41:19.257 --> 00:41:24.150
-Um, one of our attendees says that he
-sees that the tests are pre-written and
+One of our attendees says that he sees
+that the tests are pre-written and
 
 00:41:24.151 --> 00:41:29.382
 distinct to the component, but are there
@@ -2244,11 +2227,11 @@ Or, like, could they
 do this automatically?
 
 00:41:35.793 --> 00:41:40.621
-Uh, so i- if you're driving the
-more complex examples that require
+<v William Patton> So if you're driving the more
+complex examples that require
 
 00:41:40.681 --> 00:41:44.863
-interactions, s- someone is gonna have
+interactions, someone is gonna have
 to manually write those interactions.
 
 00:41:44.899 --> 00:41:47.936
@@ -2259,14 +2242,14 @@ In Playwright, there is a UI you can use
 to help you create those individual tests.
 
 00:41:54.353 --> 00:41:58.705
-Um, but i- in general, you're, you're
-gonna be the only person that knows
+But in general, you're gonna
+be the only person that knows
 
 00:41:59.465 --> 00:42:02.261
 what needs to be set up in advance.
 
 00:42:02.660 --> 00:42:05.121
-Um, Axe will only scan what it can see.
+Axe will only scan what it can see.
 
 00:42:05.510 --> 00:42:10.595
 Someone does have to set that up, and
@@ -2276,7 +2259,7 @@ the developer who's built the thing is
 usually the right person to do that.
 
 00:42:14.338 --> 00:42:14.543
-Yeah.
+<v Abigail Silva> Yeah.
 
 00:42:14.555 --> 00:42:15.260
 Thank you.
@@ -2297,37 +2280,37 @@ skills for WCAG conformant… I'm
 sorry, WCAG conformance were added?
 
 00:42:34.484 --> 00:42:39.436
-Yeah, so I have not specifically
-tested the, the AI generative, um,
+<v William Patton> Yeah, so I have not specifically
+tested the AI generative,
 
 00:42:39.489 --> 00:42:44.053
 Axe or their guided tests at all,
 but I do think what the guided tests
 
 00:42:44.053 --> 00:42:48.990
-in Axe and the AI generated tests
-in Axe are, are quite similar to
+in Axe and the AI generated
+tests in Axe are quite similar to
 
 00:42:48.992 --> 00:42:51.621
 what we're running here in CI/CD.
 
 00:42:52.278 --> 00:42:55.243
-Um, but I would, I would need to
-actually test them to know for certain.
+But I would need to actually
+test them to know for certain.
 
 00:42:55.334 --> 00:42:58.610
-I, I think they're very similar
+I think they're very similar
 but, of course, with the AI, they
 
 00:42:58.999 --> 00:43:01.514
 semi-automate some of that work.
 
 00:43:03.678 --> 00:43:09.604
-And the last question that I see here,
-um, can users define custom personas?
+<v Abigail Silva> And the last question that I see here,
+can users define custom personas?
 
 00:43:10.946 --> 00:43:16.089
-So in, in that report action, no,
+<v William Patton> So in that report action, no,
 the custom personas are fixed,
 
 00:43:16.323 --> 00:43:21.254
@@ -2349,7 +2332,7 @@ will probably update the actions so that
 someone can input their own personas.
 
 00:43:34.047 --> 00:43:34.754
-Thank you.
+<v Abigail Silva> Thank you.
 
 00:43:34.812 --> 00:43:37.925
 And one more question just came
@@ -2369,14 +2352,14 @@ briefly covered this as well.
 Can you just touch on that cost again?
 
 00:43:45.699 --> 00:43:50.903
-Um, you know, do the a- do the action
-cost money, uh, to run, or is there any
+You know, do the action cost
+money to run, or is there any
 
 00:43:50.903 --> 00:43:52.511
 way that they can run them for free?
 
 00:43:53.005 --> 00:43:56.168
-Uh, so there is a cost
+<v William Patton> So there is a cost
 associated with actions.
 
 00:43:56.219 --> 00:44:00.169
@@ -2387,16 +2370,16 @@ gives you I think it's as many as
 2,000 or even 3,000 minutes per repo.
 
 00:44:05.960 --> 00:44:10.191
-Um, if you have private repos, you already
+If you have private repos, you already
 pay, and they give you another 3,000.
 
 00:44:11.595 --> 00:44:15.865
-I, I think it's 3,000 minutes
-to use per organization level.
+I think it's 3,000 minutes to
+use per organization level.
 
 00:44:16.475 --> 00:44:21.368
-Um, but if you have a free repo,
-I have never ran into a, a minutes
+But if you have a free repo, I
+have never ran into a minutes
 
 00:44:21.645 --> 00:44:23.883
 exhausted problem on free repos before.
@@ -2405,7 +2388,7 @@ exhausted problem on free repos before.
 The… Thousands of minutes is a lot.
 
 00:44:28.202 --> 00:44:28.661
-Mm-hmm.
+<v Abigail Silva> Mm-hmm.
 
 00:44:28.904 --> 00:44:29.575
 Yes.
@@ -2415,15 +2398,15 @@ And do you find different
 failures on different browsers?
 
 00:44:34.743 --> 00:44:38.568
-Uh, y- you, you do find different
-failures on different browsers sometimes.
+<v William Patton> You do find different failures
+on different browsers sometimes.
 
 00:44:38.568 --> 00:44:40.873
 Not as common anymore.
 
 00:44:41.250 --> 00:44:45.013
-Um, the actions, so when I ran
-those actions, I was running Chrome
+The actions, so when I ran those
+actions, I was running Chrome
 
 00:44:45.711 --> 00:44:48.534
 in the back end, but there is a
@@ -2440,34 +2423,33 @@ usually covers the bulk of problems
 that someone is gonna run into.
 
 00:44:59.818 --> 00:45:00.324
-Okay.
+<v Abigail Silva> Okay.
 
 00:45:00.354 --> 00:45:00.873
 Great.
 
 00:45:01.184 --> 00:45:04.185
-Um, and the, the questions
-just keep coming.
+And the questions just keep coming.
 
 00:45:04.185 --> 00:45:05.003
 I'm sorry, William.
 
 00:45:05.004 --> 00:45:07.723
-We're- That's all right … we're
-getting the crowd just excited right now.
+<v William Patton> That's all right… We're getting
+the crowd just excited right now.
 
 00:45:08.024 --> 00:45:10.121
-Um, you mentioned branch protections.
+<v Abigail Silva> You mentioned branch protections.
 
 00:45:10.844 --> 00:45:10.878
-Yes.
+<v William Patton> Yes.
 
 00:45:10.878 --> 00:45:13.377
-Is that something that
+<v Abigail Silva> Is that something that
 the repo owner handles?
 
 00:45:14.101 --> 00:45:17.238
-That is… The repo owner would have
+<v William Patton> That is… The repo owner would have
 to handle the branch protections.
 
 00:45:17.316 --> 00:45:23.219
@@ -2490,7 +2472,7 @@ whoever owns the repo is likely to
 know what they want to set it up like.
 
 00:45:38.326 --> 00:45:40.346
-But it's, it's very freeform.
+But it's very freeform.
 
 00:45:40.617 --> 00:45:43.595
 Any branch can be protected
@@ -2500,8 +2482,8 @@ against any kind of merge
 from inside or outside users.
 
 00:45:46.713 --> 00:45:52.504
-Um, you can even turn admin bypass
-off, which in my demo some people might
+You can even turn admin bypass off,
+which in my demo some people might
 
 00:45:52.504 --> 00:45:54.047
 have noticed I had the little checkbox.
@@ -2512,10 +2494,10 @@ protections by checking it.
 
 00:45:56.899 --> 00:45:59.790
 But that can be disabled
-by the, the repo owner.
+by the repo owner.
 
 00:46:01.210 --> 00:46:01.488
-Great.
+<v Abigail Silva> Great.
 
 00:46:01.515 --> 00:46:03.240
 Thank you for those, that feedback.
@@ -2525,18 +2507,17 @@ Thank you for answering all of
 those questions for us, William.
 
 00:46:07.613 --> 00:46:13.372
-Um, really, really do appreciate your, um,
-just wealth of knowledge on this topic.
+Really, really do appreciate your just
+wealth of knowledge on this topic.
 
 00:46:13.375 --> 00:46:16.736
-It's been a, it's, it's been a
-phenomenal, uh, experience for
+It's been a phenomenal experience for
 
 00:46:16.744 --> 00:46:18.340
 me to just listen to you speak.
 
 00:46:18.606 --> 00:46:21.919
-Um, so I do want to truly thank
+So I do want to truly thank
 you for this presentation.
 
 00:46:22.229 --> 00:46:26.535
@@ -2544,13 +2525,12 @@ And I want to thank all of our
 attendees for joining William and
 
 00:46:26.535 --> 00:46:28.683
-listening to him speak t- today as well.
+listening to him speak today as well.
 
 00:46:28.952 --> 00:46:31.829
-Um, you can continue your
+You can continue your
 conversation in the chat.
 
 00:46:31.845 --> 00:46:42.661
-You can also continue it on social-
+You can also continue it on social
 media using #WPa11yday and #WPAD2026.
-

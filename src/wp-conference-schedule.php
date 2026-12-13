@@ -1782,10 +1782,13 @@ function wpcs_get_video() {
 	$captions  = wpcs_get_captions();
 	$count     = 0;
 	$subtitles = '';
+	$chapters  = '';
 	if ( ! empty( $captions ) ) {
 		foreach ( $captions as $lang => $caption ) {
 			$label = wpcs_get_languages( $lang )[1];
-			if ( $caption ) {
+			if ( 'chapters' === substr( $lang, -8 ) ) {
+				$chapters .= '<track kind="chapters" src="' . esc_url( $caption ) . '" srclang="' . esc_attr( $lang ) . '" label="' . $label . '">';
+			} elseif ( $caption ) {
 				$subtitles .= '<track kind="captions" src="' . esc_url( $caption ) . '" srclang="' . esc_attr( $lang ) . '" label="' . $label . '">';
 			}
 		}
@@ -1826,6 +1829,7 @@ function wpcs_get_video() {
 		<div class="video-wrapper' . $class . '">
 			<video id="able-player-' . get_the_ID() . '" data-heading-level="0" data-able-player data-transcript-div="able-player-transcript-' . get_the_ID() . '" preload="auto" poster="' . wpcs_get_poster() . '" data-youtube-id="' . wpcs_get_youtube() . '"' . $sign_src . '>
 				' . $subtitles . '
+				' . $chapters . '
 			</video>
 			' . $holder . '
 		</div>
@@ -1881,10 +1885,13 @@ function wpcs_get_captions() {
 	);
 	$terms       = wp_get_object_terms( $post_id, 'wpcs_session_lang', $args );
 	foreach ( $languages as $key => $language ) {
-		$filename = get_post_field( 'post_name', $post_id ) . '-' . $key;
-		$year     = gmdate( 'Y', strtotime( get_option( 'wpad_start_time' ) ) );
-		$filepath = plugin_dir_path( __FILE__ ) . 'assets/captions/' . $year . '/' . $filename . '.vtt';
-		$file_url = plugins_url( '/assets/captions/' . $year . '/' . $filename . '.vtt', __FILE__ );
+		$filename          = get_post_field( 'post_name', $post_id ) . '-' . $key;
+		$chapters          = get_post_field( 'post_name', $post_id ) . '-chapters-' . $key;
+		$year              = gmdate( 'Y', strtotime( get_option( 'wpad_start_time' ) ) );
+		$filepath          = plugin_dir_path( __FILE__ ) . 'assets/captions/' . $year . '/' . $filename . '.vtt';
+		$chapters_filepath = plugin_dir_path( __FILE__ ) . 'assets/captions/' . $year . '/' . $chapters . '.vtt';
+		$file_url          = plugins_url( '/assets/captions/' . $year . '/' . $filename . '.vtt', __FILE__ );
+		$chapters_file_url = plugins_url( '/assets/captions/' . $year . '/' . $chapters . '.vtt', __FILE__ );
 		global $wp_filesystem;
 		require_once ABSPATH . '/wp-admin/includes/file.php';
 		WP_Filesystem();
@@ -1895,6 +1902,9 @@ function wpcs_get_captions() {
 			}
 			$has_caption      = ( 'en' === $key ) ? true : $has_caption;
 			$captions[ $key ] = ( $cache_break ) ? add_query_arg( 'version', wp_rand( 10000, 99999 ), $file_url ) : $file_url;
+		}
+		if ( $wp_filesystem->exists( $chapters_filepath ) ) {
+			$captions[ $key . '-chapters' ] = ( $cache_break ) ? add_query_arg( 'version', wp_rand( 10000, 99999 ), $chapters_file_url ) : $chapters_file_url;
 		}
 	}
 	// We only display videos if they have English captions, first. Translations are secondary.

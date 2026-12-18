@@ -1,0 +1,2761 @@
+WEBVTT
+
+00:00:31.920 --> 00:00:37.840
+<v Ahmed Kabir Chaion>Hola a todos, y una vez más bienvenidos al
+Día de la accesibilidad de WordPress 2020.
+
+00:00:37.840 --> 00:00:42.000
+Mi nombre es Ahmed Kabir y trabajo como
+gerente de desarrollo comercial en
+
+00:00:42.000 --> 00:00:46.640
+weDevs; también soy un colaborador habitual en
+la creación de documentación para WordPress,
+
+00:00:46.640 --> 00:00:51.600
+diseño, políglotas, accesibilidad, alojamiento,
+comunidad, aprender WordPress y el equipo de marketing.
+
+00:00:51.600 --> 00:00:57.680
+Y seré su anfitrión en esta sesión.
+Están aquí para la sesión de las 9 a.m. UTC con
+
+00:00:57.680 --> 00:01:02.480
+Mitchell Evan, por favor, siéntanse libres de agregar
+sus preguntas al chat de YouTube
+
+00:01:02.480 --> 00:01:07.200
+y las responderemos al final.
+Así que, al seleccionar un Sistema de Gestión de Contenidos
+
+00:01:07.200 --> 00:01:10.400
+uno 
+ya se está preguntando si puede producir un
+
+00:01:10.400 --> 00:01:14.960
+sitio web accesible.
+Pero un simple sí a esa pregunta no es
+
+00:01:14.960 --> 00:01:19.759
+siempre suficiente. En esta presentación,
+aprenderán a hacer preguntas más detalladas
+
+00:01:19.759 --> 00:01:24.960
+para descubrir la realidad detrás de
+las afirmaciones de accesibilidad.
+
+00:01:24.960 --> 00:01:29.759
+Esta plática se enfoca en lo siguiente:
+En cómo utilizar estándares de accesibilidad
+en las herramientas de autoría para ayudar
+
+00:01:29.759 --> 00:01:36.640
+a responder a las preguntas detalladas
+WCAG 2.0 y 2.1 sobre
+
+00:01:36.640 --> 00:01:41.600
+las normas de contratación
+pública de EE. UU. y la UE,
+
+00:01:41.600 --> 00:01:46.560
+ATAG, la importancia del requisito de los prompts,
+cómo leer críticamente un informe VPAT,
+
+00:01:46.560 --> 00:01:50.399
+qué buscar en un informe de accesibilidad
+confiable,
+
+00:01:50.399 --> 00:01:54.479
+los requisitos adicionales y específicos 
+de conformidad de ATAG.
+
+00:01:54.479 --> 00:02:00.880
+Por qué deberíamos tratar ATAG como algo requerido
+incluso cuando no esté explícitamente mencionado en
+
+00:02:00.880 --> 00:02:04.240
+las políticas.
+El orador de la sesión, Mitchell Evan,
+
+00:02:04.240 --> 00:02:09.920
+ha asesorado a equipos de diseño y desarrollo
+durante nueve años, aprovechando la creatividad que aporta su TDAH
+
+00:02:09.920 --> 00:02:14.800
+para alcanzar la accesibilidad a escala empresarial
+a través del poder de
+
+00:02:14.800 --> 00:02:21.040
+herramientas de autoría, marcos de interfaz de usuario y diseño
+sistemas. Más recientemente dirigió la elaboración de informes VPAT
+
+00:02:21.040 --> 00:02:25.840
+a Nivel de Acceso,
+aplicando el Estándar Internacional de Accesibilidad
+
+00:02:25.840 --> 00:02:34.720
+WCAG 2.1, sección 508 y EN 301
+549 en las aplicaciones web,
+
+00:02:34.720 --> 00:02:38.400
+software nativo, herramientas de creación de software 
+y comunicación bidireccional
+
+00:02:38.400 --> 00:02:43.120
+Mitchell se mudó recientemente de San
+Francisco a Berlín para ayudar a construir
+
+00:02:43.120 --> 00:02:48.160
+tecnología extraordinariamente inclusiva en la
+Nueva Era de las Directrices de
+
+00:02:48.160 --> 00:02:53.440
+Accesibilidad Europea; las cuales traerá a la sesión.
+Si es verdad, no es presumir: 
+
+00:02:53.440 --> 00:02:58.720
+elegir un CMS pensando en la accesibilidad. Mitchell bienvenido
+al día de la accesibilidad de WordPress.
+
+00:02:58.720 --> 00:03:02.319
+La palabra es tuya.
+<v Mitchell Evan> Muchas gracias Ahmed por la
+
+00:03:02.319 --> 00:03:06.800
+introducción y ¿pueden ver el título de mi primera
+diapositiva correctamente?
+
+00:03:06.800 --> 00:03:11.360
+<v Ahmed> Estamos esperando a que compartas tus diapositivas.
+Sólo comparte las diapositivas.
+
+00:03:12.319 --> 00:03:16.480
+<v Mitchell> Oh, está bien.</v>
+<v Ahmed> No hay problemy.</v>
+
+00:03:17.200 --> 00:03:20.879
+<v Mitchell> Lo haré de nuevo
+¿Qué tal ahora?
+
+00:03:20.879 --> 00:03:24.159
+<v Ahmed> eso eh, eso funcionó podemos ver tus diapositivas</v>
+<v Mitchell> Okay. ¿Pueden ver la pantalla completa?</v>
+
+00:03:24.159 --> 00:03:29.760
+<v Ahmed>Sí, las vemos</v>
+<v Mitchell>Fantástico. Gracias Ahmed y bienvenidos a todos.
+
+00:03:29.760 --> 00:03:34.400
+Si es verdad, no es presumir.
+Elegir un CMS(Sistema de Gestión de Contenidos) pensando en la accesibilidad.
+
+00:03:34.400 --> 00:03:39.360
+Como dijo Ahmed, mi nombre es Mitchell Evan.
+
+00:03:39.360 --> 00:03:44.400
+y quiero empezar diciendo que si alguien 
+no ve la pantalla y quiere las diapositivas,
+
+00:03:44.400 --> 00:03:49.090
+están en
+https://bit.ly/cmsbrag.
+
+00:03:55.680 --> 00:03:59.280
+Estas diapositivas son
+
+00:03:59.280 --> 00:04:02.080
+Creative Commons con algunas características 
+especiales
+
+00:04:02.080 --> 00:04:06.879
+por si quieren remezclarlas y reutilizarlas.
+Así que voy a empezar con
+
+00:04:06.879 --> 00:04:09.040
+una 
+
+00:04:09.519 --> 00:04:14.720
+pregunta que invita a la reflexión para entrar en calor.
+¿Quién elige el CMS?
+
+00:04:14.720 --> 00:04:17.840
+Y esta es una pregunta que va a
+
+00:04:17.840 --> 00:04:23.360
+ser respondida por diferentes personas en
+diferentes roles de diferentes maneras.
+
+00:04:23.360 --> 00:04:27.199
+Piensen por un momento, ustedes podrían ser muy
+nuevos en la gestión de contenido, podrían ser
+
+00:04:27.199 --> 00:04:31.600
+colaboradores principales de WordPress. Pero ¿quién
+elige el CMS
+
+00:04:31.600 --> 00:04:35.919
+que se usa?
+Podría tratarse de muchas personas diferentes.
+
+00:04:35.919 --> 00:04:39.919
+Esta sesión de hoy está
+especialmente 
+
+00:04:39.919 --> 00:04:44.320
+dirigida a las personas responsables de la decisión sobre 
+los CMS.
+
+00:04:44.320 --> 00:04:49.919
+pero también está diriga a todos.
+Los responsables de la toma de decisiones también pueden considerarse compradores.
+
+00:04:49.919 --> 00:04:54.160
+Algunas personas, ¿saben?, compran software para
+su empresa o
+
+00:04:54.160 --> 00:04:59.840
+agencia. Pero incluso si no se gasta dinero en ello,
+se invierte tiempo en ello.
+
+00:04:59.840 --> 00:05:04.160
+Así que de cualquier manera uno se vuelve un comprador.
+Podría tratarse un arquitecto de TI.
+
+00:05:04.160 --> 00:05:07.600
+O podría ser
+un diseñador de plantillas
+
+00:05:07.600 --> 00:05:11.280
+y desarrollador. Podría ser el dueño
+de un negocio pequeño.
+
+00:05:11.280 --> 00:05:14.160
+Por supuesto, hay un gran número
+de personas que invierten su tiempo,
+
+00:05:14.160 --> 00:05:18.479
+energía y dinero en
+sistemas de gestión de contenidos siendo 
+
+00:05:18.479 --> 00:05:22.479
+propietarios de negocios pequeños.
+Cualquiera que elija una plantilla, puede
+
+00:05:22.479 --> 00:05:26.160
+que se haya proporcionado junto con el CMS,
+pero si se elige una plantilla o se instala un
+
+00:05:26.160 --> 00:05:30.160
+plugin, o se activa un plugin.
+En realidad se está modificando el CMS.
+
+00:05:30.160 --> 00:05:33.520
+así que uno está a cargo de tomar 
+también decisiones.
+
+00:05:33.520 --> 00:05:38.240
+Para todos los demás, digamos que son sólo
+considerados autores.
+
+00:05:38.240 --> 00:05:43.199
+Como un influencer, uh, puede ser que se necesite
+influir en la próxima generación de sistemas
+
+00:05:43.199 --> 00:05:47.520
+CMS si se encuentra que el
+sistema que se está usando no está a la altura de lo que se necesita
+
+00:05:47.520 --> 00:05:51.199
+en términos de
+accesibilidad. Ahora, probablemente la mayoría de las
+
+00:05:51.199 --> 00:05:54.880
+personas en esta llamada están en
+WordPress, lo cuál es bastante bueno.
+
+00:05:54.880 --> 00:05:59.440
+eh, ya saben, así que hay influir en lo que se pueda
+
+00:06:01.520 --> 00:06:04.639
+para que cuando se tenga que
+elegir el próximo o el actual
+
+00:06:04.639 --> 00:06:07.520
+sistema de gestión de contenidos sea realmente una
+inversión
+
+00:06:07.520 --> 00:06:12.240
+en accesibilidad
+
+00:06:12.240 --> 00:06:15.759
+¿Cómo elegir el CMS?
+
+00:06:15.759 --> 00:06:20.880
+Aquí está en una diapositiva.
+Elige wordpress. El 38% de la
+
+00:06:20.880 --> 00:06:24.479
+Internet no puede estar equivocada, ¿cierto?
+Por eso estamos todos aquí
+
+00:06:24.479 --> 00:06:27.919
+en el Día de la accesibilidad.
+Eh, eso es sólo una broma, voy a...
+
+00:06:27.919 --> 00:06:32.400
+voy a ir paso a paso y poco
+un poco incrementando el matiz en eso.
+
+00:06:32.400 --> 00:06:36.720
+¿Cómo elegir el sistema de gestión de contenidos?
+Voy a decir que tal vez sea más
+
+00:06:36.720 --> 00:06:40.319
+como dos pasos.
+Paso uno:
+
+00:06:40.319 --> 00:06:44.240
+preguntar ¿qué es el sistema de gestión de contenido
+puede hacer?
+
+00:06:44.240 --> 00:06:48.400
+y luego verificar que eso sea cierto.
+y así,
+
+00:06:48.400 --> 00:06:51.599
+pueden ver que el resto de esto es realmente
+será dividido entre estos dos
+
+00:06:51.599 --> 00:06:57.039
+temas.
+Preguntar y verificar.
+
+00:06:57.440 --> 00:07:01.599
+Desafortunadamente hay más de tres
+diapositivas en esta presentación.
+
+00:07:01.599 --> 00:07:04.720
+Hoy,
+creo que elegir un CMS
+
+00:07:04.720 --> 00:07:09.360
+con accesibilidad es
+más difícil de lo que debería ser. Y proveeré
+
+00:07:09.360 --> 00:07:13.759
+un par de
+perspectivas sobre esto.
+
+00:07:13.759 --> 00:07:20.800
+Esto es del proyecto de la UE, 
+la Unión Europea we4Authors,
+
+00:07:20.800 --> 00:07:26.560
+que concluyó este año.
+Una de las conclusiones es que a los responsables de adquisiciones
+
+00:07:26.560 --> 00:07:31.120
+o sea, a los compradores les resulta difícil
+valorar qué empresa es de confianza
+
+00:07:31.120 --> 00:07:37.280
+en lo que respecta a la accesibilidad.
+Y eso se confirma por el hecho
+
+00:07:37.280 --> 00:07:42.240
+de que aunque
+hace apenas una semana era la fecha límite para que
+
+00:07:42.240 --> 00:07:47.680
+todo el sector público de la UE hiciera
+sus sitios web accesibles,
+
+00:07:47.680 --> 00:07:51.680
+realmente muchos no han cumplido con eso
+o lo han hecho parcialmente.
+
+00:07:51.680 --> 00:07:55.440
+Con tanto contenido construido sobre
+CMS's,
+
+00:07:55.440 --> 00:07:59.280
+sin duda, ya saben, el entrenamiento y las curvas
+de aprendizaje también forman parte de eso,
+
+00:07:59.280 --> 00:08:02.960
+tenemos que voltear a ver directamente a los propios
+CMS.
+
+00:08:02.960 --> 00:08:06.879
+y estas brechas realmente importan. Y
+voy a leer la siguiente cita completamente y
+
+00:08:06.879 --> 00:08:09.599
+al pie de la letra
+porque creo que resume todo acerca de
+
+00:08:09.599 --> 00:08:15.039
+la importancia de hacer esto bien.
+Y viene de Kyle,
+
+00:08:15.039 --> 00:08:18.160
+quien se encarga de 
+gestionar la accesibilidad digital en la universidad
+
+00:08:18.160 --> 00:08:21.680
+de Harvard.
+"Si hacer algo accesible se convierte en
+
+00:08:21.680 --> 00:08:26.720
+en un proceso donde se tiene que ser un
+experto de apoyo en la materia, no
+
+00:08:26.720 --> 00:08:30.400
+sucederá.
+Estos profesores son brillantes en lo que hacen,
+
+00:08:30.400 --> 00:08:34.800
+y tenemos que facilitarles las cosas para que puedan
+compartir y difundir la información.
+
+00:08:34.800 --> 00:08:38.640
+Hoy en día, algunas de las investigaciones que se están realizando son:
+cuestión de vida o muerte,
+
+00:08:38.640 --> 00:08:44.240
+críticas para la sociedad." 
+No creo que necesite agregar nada más a
+
+00:08:44.240 --> 00:08:48.560
+lo que dijo Kyle. Y ¿saben? eso de verdad
+sólo muestra,
+
+00:08:48.560 --> 00:08:53.519
+y debo antes mencionar que el propio Kyle
+es un usuario con discapacidad visual. Y
+
+00:08:53.519 --> 00:08:55.440
+entonces
+¿saben?
+
+00:08:55.440 --> 00:08:59.519
+con esta perspectiva, siento que 
+realmente deberíamos poner
+
+00:08:59.519 --> 00:09:05.800
+más atención a perspectivas como ésta y
+preguntarnos, qué podemos hacer para mejorar esto.
+
+00:09:08.160 --> 00:09:12.399
+Porque si no es accesible tendemos a
+pensar que no es funcional.
+
+00:09:12.399 --> 00:09:16.000
+Hasta ahora, si han visto algunas de estas
+presentaciones creo que la gente ha dicho
+
+00:09:16.000 --> 00:09:19.920
+cosas diferentes 
+de maneras diferentes.
+
+00:09:19.920 --> 00:09:24.399
+Pero, ya saben, yo añadiré una forma de ver
+esto como
+
+00:09:24.399 --> 00:09:28.640
+pensar en la accesibilidad no como una
+una característica o un complemento, sino sólo como una
+
+00:09:28.640 --> 00:09:34.080
+medida de que sí funciona. Y por supuesto,
+uno desea que el contenido funcione para la gente.
+
+00:09:34.080 --> 00:09:38.480
+Cuando un sitio web es accesible, las personas con
+discapacidad pueden usarlo y cualquiera puede
+
+00:09:38.480 --> 00:09:42.000
+usarlo.
+Hemos visto imágenes como esta de aquí.
+
+00:09:42.000 --> 00:09:49.120
+Una rampa que de manera gradual incrementa la pendiente
+en una hermosa ladera.
+
+00:09:49.120 --> 00:09:51.839
+Es para todos.
+
+00:09:54.720 --> 00:09:59.920
+Entonces esos dos pasos: Primer paso, preguntar qué
+puede hacer el sistema 
+
+00:09:59.920 --> 00:10:02.800
+de gestión de contenidos.
+
+00:10:02.800 --> 00:10:09.040
+Aquí se tiene que preguntar o buscar en Google o
+en su motor de búsqueda favorito
+
+00:10:09.040 --> 00:10:14.880
+y solicitar declaraciones de accesibilidad.
+Y la buena noticia es que, he resaltado un par
+
+00:10:14.880 --> 00:10:18.399
+de ellas aquí, WordPress tiene una con un formato
+muy agradable.
+
+00:10:18.399 --> 00:10:22.720
+Drupal también.
+Y quiero hacer una buena mención honorífica
+
+00:10:22.720 --> 00:10:26.480
+a Wix. Para todos aquellos que lo han estado siguiendo
+a lo largo de los años,
+
+00:10:26.480 --> 00:10:30.640
+yo mismo diría que solía seguirlo,
+y si alguien me preguntara
+
+00:10:30.640 --> 00:10:34.480
+¿Cuál es la peor plataforma para la
+accesibilidad? yo habría señalado
+
+00:10:34.480 --> 00:10:38.880
+a Wix.
+Pero le están dando un giro a la situación.
+
+00:10:38.880 --> 00:10:41.920
+Así que quiero darles una especie de mención honorífica
+y su
+
+00:10:41.920 --> 00:10:45.120
+propia
+documentación sobre accesibilidad que tienen disponible
+
+00:10:45.120 --> 00:10:49.040
+realmente se ha vuelto bastante buena.
+Wix se ha convertido en un verdadero caso de éxito.
+
+00:10:49.040 --> 00:10:52.399
+Pero de nuevo, 
+aún no hemos terminado con esta
+
+00:10:52.399 --> 00:10:56.560
+presentación. Si ésta fuera la respuesta completa
+podríamos terminar aquí. Pero por supuesto,
+
+00:10:56.560 --> 00:11:00.240
+necesitamos examinar estas cosas detenidamente
+porque nada está al 100%
+
+00:11:00.240 --> 00:11:04.320
+completado, así que vamos a hablar
+sobre qué tipo de cosas buscar
+
+00:11:04.320 --> 00:11:07.839
+y lo que es importante tener en cuenta
+al revisar estas declaraciones de accesibilidad.
+
+00:11:07.839 --> 00:11:13.279
+Ahora bien, estas son afirmaciones generales
+de tipo profesional.
+
+00:11:13.279 --> 00:11:16.720
+Una declaración de compromiso. Siempre
+comienzan con esto: "Estamos comprometidos
+
+00:11:16.720 --> 00:11:20.560
+con la accesibilidad..." y
+eso no vale mucho pero es una
+
+00:11:20.560 --> 00:11:25.600
+declaración pública de autocompromiso. y así
+podemos entonces...
+
+00:11:25.600 --> 00:11:29.440
+El hecho de que esté ahí no lo hace
+insignificante. Significa que deberíamos sostener la idea,
+
+00:11:29.440 --> 00:11:33.680
+sea quien sea que diga
+públicamente "estoy comprometido con la accesibilidad."
+
+00:11:33.680 --> 00:11:36.160
+Nos pide al resto de nosotros mantener
+esa idea
+
+00:11:36.160 --> 00:11:38.640
+¿Y cuáles son algunos de los detalles que nos ayudan
+a hacer eso?
+
+00:11:38.640 --> 00:11:40.800
+En el caso de los sistemas 
+de gestión de contenido,
+
+00:11:40.800 --> 00:11:45.600
+es realmente importante
+
+00:11:45.680 --> 00:11:49.440
+indicarle a los usuarios cómo poder configurarlo para
+la accesibilidad. Ya saben, en el caso de
+
+00:11:49.440 --> 00:11:52.880
+WordPress, ya saben, con los temas listos
+para la accesibilidad de los que hemos oído hablar.
+
+00:11:52.880 --> 00:11:59.519
+Drupal tiene
+módulos principales.
+
+00:11:59.519 --> 00:12:04.240
+Ambos utilizan plugins y, como hemos escuchado,
+Los plugins pueden romper la accesibilidad. Así que
+
+00:12:04.240 --> 00:12:08.000
+tener realmente esa información
+disponible ya saben es algo así
+
+00:12:08.000 --> 00:12:13.279
+un modo de ver si la accesibilidad va o no va
+con este tipo de cosas. Las declaraciones
+
+00:12:13.279 --> 00:12:16.800
+deberían
+explicar
+
+00:12:16.800 --> 00:12:21.279
+cómo se ha evaluado esta
+accesibilidad o mejor aún, si han usado alguna
+
+00:12:21.279 --> 00:12:25.600
+auditoría por parte de terceros
+para establecer,
+
+00:12:25.600 --> 00:12:29.760
+lo que es accesible.
+Habrán problemas conocidos.
+
+00:12:29.760 --> 00:12:32.880
+Hay problemas conocidos en todos estos sistemas
+de gestión y deberían
+
+00:12:32.880 --> 00:12:36.959
+revelarlos para que sepamos qué hacer al respecto
+y saber qué funciona y qué
+
+00:12:36.959 --> 00:12:42.720
+no funciona todavía. Con suerte se podrán
+utilizar soluciones alternativas o definitivamente
+
+00:12:42.720 --> 00:12:46.320
+elige si usar o no ese sistema.
+
+00:12:46.320 --> 00:12:51.200
+Un plan de remediación es una hoja de ruta sobre qué hacer
+al respecto y es realmente importante cuando
+
+00:12:51.200 --> 00:12:55.200
+se está dispuesto a invertir el
+tiempo y/o dinero en un nuevo
+
+00:12:55.200 --> 00:12:59.040
+sistema.
+Ok, si se llega a este punto,
+
+00:12:59.040 --> 00:13:03.760
+¿Se está trabajando activamente en ello?
+Y realmente digo como último punto pero no
+
+00:13:03.760 --> 00:13:08.560
+menos importante, un canal de retroalimentación para
+mejoras. Incluso si un sistema es
+
+00:13:08.560 --> 00:13:13.920
+perfecto hoy en día, la tecnología cambia:
+los navegadores, la tecnología asistiva, el mundo
+
+00:13:13.920 --> 00:13:17.600
+cambia y
+no es algo realista pensar que la
+
+00:13:17.600 --> 00:13:23.200
+accesibilidad puede estar libre de errores en todo
+momento. Quisiéramos que todo el software
+
+00:13:23.200 --> 00:13:25.760
+estuviera completamente libre de errores en cada
+momento.
+
+00:13:25.760 --> 00:13:30.560
+Pero los usuarios, por supuesto, siempre encontrarán cosas
+no sólo sobre la accesibilidad. Y así,
+
+00:13:30.560 --> 00:13:35.519
+teniendo un canal de retroalimentación
+es algo real y también es una especie de voto a
+
+00:13:35.519 --> 00:13:40.160
+favor de la organización que ha producido
+este sistema de gestión de contenidos
+
+00:13:40.160 --> 00:13:43.199
+Esto es
+de hecho estar comprometido con la accesibilidad.
+
+00:13:43.199 --> 00:13:46.160
+porque si de verdad están comprometidos con ello,
+querrán
+
+00:13:46.160 --> 00:13:49.639
+escuchar a sus usuarios.
+
+00:13:50.560 --> 00:13:54.320
+Así que acabamos de hablar de
+declaraciones de accesibilidad.
+
+00:13:54.320 --> 00:13:58.480
+Hay otra cosa llamada Informe de 
+Conformidad, que se adentra más
+
+00:13:58.480 --> 00:14:02.000
+en los detalles.
+y para sistemas de gestión de contenido
+
+00:14:02.000 --> 00:14:06.079
+específicamente lo que ya habrán escuchado de otros
+y hay abundante información sobre esto
+
+00:14:06.079 --> 00:14:09.440
+en Internet
+sobre la
+
+00:14:09.440 --> 00:14:14.240
+accesibilidad del contenido al igual que es un
+sitio web un sitio web accesible
+
+00:14:14.240 --> 00:14:20.320
+Los sistemas de gestión de contenido tienen algunos
+requerimientos adicionales específicos
+
+00:14:20.320 --> 00:14:24.320
+importantes.
+El primero puede ser obvio pero
+
+00:14:24.320 --> 00:14:29.760
+conviene separarlo.
+Permitido: ¿Es posible que el sistema permita al usuario
+
+00:14:29.760 --> 00:14:33.760
+crear contenido accesible? ¿Es eso
+siquiera posible? Hemos oído hablar mucho de ello
+
+00:14:33.760 --> 00:14:36.880
+en 
+estas presentaciones.
+
+00:14:36.880 --> 00:14:42.240
+No vi la presentación de Hidde.
+Me estaba preparando para la mía, lo lamento.
+
+00:14:42.240 --> 00:14:44.480
+Después regresaré para
+verla
+
+00:14:44.480 --> 00:14:49.279
+pero Hidde de Vries acaba de
+hacer una presentación sobre ATAG, las guías de 
+
+00:14:49.279 --> 00:14:52.720
+accesibilidad para las herramientas de autoría.
+Las cuales cubren los siguientes dos puntos:
+
+00:14:52.720 --> 00:14:58.000
+Prompting: ¿El CMS solicita y guía a los autores 
+para que lograr crear contenido accesible?.
+
+00:14:58.000 --> 00:15:02.000
+no sólo como una posibilidad,
+sino de hecho
+
+00:15:02.000 --> 00:15:05.600
+animando y
+mostrando las características que hacen eso posible.
+
+00:15:05.600 --> 00:15:08.880
+Y lo que yo llamo,
+la Autoría Inclusiva: que es un
+
+00:15:08.880 --> 00:15:12.639
+resumen de
+las diversas características involucradas en el
+
+00:15:12.639 --> 00:15:16.880
+proceso de creación de contenido,
+y las funciones de creación de contenido en sí mismas.
+
+00:15:16.880 --> 00:15:21.519
+¿Puede una persona con discapacidad utilizarlas?
+Estas son las tres partes distintas que
+
+00:15:21.519 --> 00:15:24.480
+tenemos que recordar. Piensen en estos tres puntos 
+mientras vamos avanzando
+
+00:15:24.480 --> 00:15:31.519
+porque iremos más a detalle sobre estos puntos.
+Ahora viene la forma difícil de preguntar lo qué debería
+
+00:15:31.519 --> 00:15:35.279
+estar en estos estándares o en estos informes
+es como interar mirar todo el conjunto de
+
+00:15:35.279 --> 00:15:39.600
+regulaciones en todo el mundo y
+averiguar qué es lo que necesitan.
+
+00:15:39.600 --> 00:15:41.519
+Van a variar un poco.
+Van a estar en diferentes
+
+00:15:41.519 --> 00:15:45.440
+idiomas y es tratar de
+averiguar cuáles son sus estándares y cómo
+
+00:15:45.440 --> 00:15:51.040
+levantar reportes sobre ellos.
+Ahora bien, esto es muy lógico, pero es
+
+00:15:51.040 --> 00:15:55.759
+difícil, esto es más complicado
+que tener que hacerlo. Y
+
+00:15:55.759 --> 00:15:59.759
+verán algo sobre esa
+complejidad, pero luego en la siguiente diapositiva
+
+00:15:59.759 --> 00:16:02.079
+les voy a mostrar cómo 
+simplificarlo
+
+00:16:02.079 --> 00:16:07.360
+Así que
+éste es un boceto con algunos atajos por aquí
+
+00:16:07.360 --> 00:16:10.480
+y algunas otras
+simplificaciones pero esto es básicamente una
+
+00:16:10.480 --> 00:16:15.440
+imagen del
+mundo de los estándares de accesibilidad y
+
+00:16:15.440 --> 00:16:19.839
+las leyes y políticas tal como se
+aplican a los sistemas de gestión
+
+00:16:19.839 --> 00:16:24.240
+de contenidos. Así que déjenme explicarles
+como se maneja de adentro hacia afuera.
+
+00:16:24.240 --> 00:16:28.800
+En la parte de la derecha tenemos
+WCAG 2.0,
+
+00:16:28.800 --> 00:16:33.519
+que sigue siendo, por mucho, el estándar más común 
+en todo el mundo en términos de los
+
+00:16:33.519 --> 00:16:38.240
+países y las regiones que lo utilizan.
+EEUU y Canadá lo usan.
+
+00:16:38.240 --> 00:16:43.759
+A esto se suman 12 nuevos criterios del WCAG 2.1.
+Entonces,
+
+00:16:43.759 --> 00:16:48.160
+por si acaso están recién sintonizando esto o
+si aún no lo hacen, realmente quiero enfatizar esto.
+
+00:16:48.160 --> 00:16:54.160
+WCAG 2.1
+es exactamente WCAG 2.0 más algunos criterios más
+
+00:16:54.160 --> 00:16:58.480
+y algunos requerimientos de conformidad.
+
+00:16:58.480 --> 00:17:02.720
+Así que si se topan con WCAG 2.1 se están topando
+con WCAG 2.0, así que esa es la primera
+
+00:17:02.720 --> 00:17:06.720
+simplificación.
+La siguiente capa es
+
+00:17:06.720 --> 00:17:11.679
+que verán EN 301549,
+ese es el
+
+00:17:11.679 --> 00:17:17.199
+estándar europeo el Reino Unido, después del Brexit
+aún lo utilizan
+
+00:17:17.199 --> 00:17:22.480
+y tiene más de lo que habitualmente
+se piensa. La gente, simplemente lo ve como WCAG 2.1.
+
+00:17:22.480 --> 00:17:27.679
+pero para ciertos tipos de productos
+como herramientas de creación de contenido y sistemas 
+
+00:17:27.679 --> 00:17:31.039
+de gestión de contenidos,
+tiene algunos requisitos más específicos.
+
+00:17:31.039 --> 00:17:35.600
+A esos los llamo criterios armonizados
+de herramientas de autoría porque si ven
+
+00:17:35.600 --> 00:17:38.559
+el círculo de abajo
+EEUU
+
+00:17:38.559 --> 00:17:43.520
+Utiliza prácticamente los mismos criterios para
+las herramientas de autoría
+
+00:17:43.520 --> 00:17:47.919
+en la sección 508.
+Y luego finalmente ATAG
+
+00:17:47.919 --> 00:17:53.200
+agrega sus propios criterios más detallados y
+esa es la viñeta azul de la izquierda.
+
+00:17:53.200 --> 00:17:56.160
+Si no ven la pantalla
+
+00:17:56.160 --> 00:18:00.559
+He descrito la estructura de
+esto. Y como mencioné antes,
+
+00:18:00.559 --> 00:18:03.360
+las diapositivas
+están disponibles
+
+00:18:03.360 --> 00:18:09.039
+en cualquier momento. Este es un gráfico complicado.
+Y tengo una alternativa de texto para ello.
+
+00:18:09.039 --> 00:18:13.440
+Entonces, la cuestión es que
+podrían intentar averiguar todo
+
+00:18:13.440 --> 00:18:18.480
+lo que todos están haciendo alrededor del mundo, pero
+todo se reduce a estos estándares ATAG, WCAG 2.1.
+
+00:18:18.480 --> 00:18:21.919
+Y si cumplen con esos dos estándares, estarán
+
+00:18:21.919 --> 00:18:25.440
+cubriendo completamente todo con respecto a los
+sistemas de gestión de contenido en cualquier lugar.
+
+00:18:25.440 --> 00:18:28.720
+El mundo entero puede usarlos. 
+Entonces,
+
+00:18:28.720 --> 00:18:32.240
+he realizado algunos análisis para ustedes,
+
+00:18:32.240 --> 00:18:36.320
+si quieren hacer las cosas menos óptimas
+para sus
+
+00:18:36.320 --> 00:18:42.240
+usuarios que pueden ir y reanalizar
+el mundo e intentar tomar atajos pero ¿por qué
+
+00:18:42.240 --> 00:18:46.080
+no
+mantenerlo simple?
+
+00:18:46.080 --> 00:18:49.440
+WCAG 2.1, ATAG 2.0.
+Ahora, ¿cómo informar sobre esto?
+
+00:18:49.440 --> 00:18:52.000
+Buenas noticias.
+Es bastante obvio que pueden hacer un informe
+
+00:18:52.000 --> 00:18:56.960
+ATAG para ATAG.
+Este todavía se encuentra en uso especialmente en Europa.
+
+00:18:56.960 --> 00:18:59.840
+Y hoy estamos en horario europeo
+
+00:18:59.840 --> 00:19:04.480
+Realmente no es tan conocido.
+Hay mucha gente que ha oído hablar de
+
+00:19:04.480 --> 00:19:10.640
+VPAT, la Plantilla de Accesibilidad
+de Productos Voluntaria pero aún
+
+00:19:10.640 --> 00:19:14.400
+mucha gente con la que uno hable dirá: "Oh,
+eso es algo propio de Estados Unidos".
+
+00:19:14.400 --> 00:19:19.679
+Desde 2017 se ha declarado internacional.
+
+00:19:19.679 --> 00:19:24.640
+Está cubierta tanto por la sección 508 de EE. UU. como por la ley EN 301 549
+
+00:19:24.640 --> 00:19:29.679
+y ahora a partir del año pasado 
+cubre también 
+
+00:19:29.679 --> 00:19:33.120
+toda la lista de
+estándares que se enumeran aquí
+
+00:19:33.120 --> 00:19:37.280
+para que uno no tenga que ir a inventar un
+formato de informes.
+
+00:19:37.280 --> 00:19:42.080
+Se puede usar este formato
+para reportar no sólo en los EEUU
+
+00:19:42.080 --> 00:19:46.080
+eso se continúa haciendo como siempre se ha hecho.
+Pero ahora los informes están
+
+00:19:46.080 --> 00:19:50.720
+disponibles para la UE.
+
+00:19:50.720 --> 00:19:53.520
+Así que vamos a
+
+00:19:53.520 --> 00:19:59.360
+analizar un poco más
+sobre qué esperar en este tipo de informes.
+
+00:19:59.360 --> 00:20:02.880
+Creo que puede ser obvio,
+pero me gustaría recordarles 
+
+00:20:02.880 --> 00:20:08.640
+a todos que estamos cubriendo mucho
+
+00:20:08.640 --> 00:20:12.080
+material aquí. Definitivamente daremos
+tiempo para preguntas al final y por favor
+
+00:20:12.080 --> 00:20:17.520
+coloquen las preguntas en el chat a medida que avancemos,
+y las contestaremos
+
+00:20:18.080 --> 00:20:21.840
+dentro
+este período de tiempo.
+
+00:20:21.840 --> 00:20:25.120
+Una cosa que quiero destacar es
+que, quizás lo hayan notado, no hay
+
+00:20:25.120 --> 00:20:29.760
+países listados en la ATAG. Entonces ¿quién
+necesita los
+
+00:20:29.760 --> 00:20:32.159
+requerimientos
+
+00:20:32.559 --> 00:20:38.080
+de la ATAG? Una respuesta puede ser: nadie. Ninguna ley
+o regulación exige directamente
+
+00:20:38.080 --> 00:20:40.640
+tener guías
+de accesibilidad en la herramienta de autoría,
+
+00:20:40.640 --> 00:20:44.159
+que yo sepa. Si alguien
+sabe algo más al respecto, por favor escríbanlo en el
+
+00:20:44.159 --> 00:20:47.840
+chat.
+Y sin embargo yo sugiero que todos deberían usar
+
+00:20:47.840 --> 00:20:51.360
+las guías de accesibilidad para las herramientas de autoría
+porque
+
+00:20:51.360 --> 00:20:56.000
+reducen el riesgo de tener un sitio web
+acceso inaccesible. Y es el propio sitio web
+
+00:20:56.000 --> 00:21:00.640
+producido el que tiene el mayor escrutinio y
+la mayoría de los usuarios
+
+00:21:00.640 --> 00:21:07.039
+sobre cualquier otra cosa en el sistema. Por lo tanto,
+¿por qué le haríamos el trabajo difícil
+
+00:21:07.039 --> 00:21:12.159
+a los autores para hagan las cosas accesibles
+y luego como resultado tener más errores en los
+
+00:21:12.159 --> 00:21:16.799
+sitios web?, Así que esto es completamente voluntario
+pero creo que es una muy buena idea. Así que
+
+00:21:16.799 --> 00:21:20.080
+hablaremos un poco más sobre
+esto, y sobre cuáles son las diferencias y
+
+00:21:20.080 --> 00:21:23.919
+por qué es eso
+así.
+
+00:21:24.000 --> 00:21:27.600
+Si utilizan estos dos informes, recuerden
+esas preguntas que formulé antes, las
+
+00:21:27.600 --> 00:21:31.039
+preguntas abajo a la izquierda;
+las preguntas clave de
+
+00:21:31.039 --> 00:21:36.640
+¿Es el contenido accesible, permitido?
+¿Se fomenta la creación de contenido
+
+00:21:36.640 --> 00:21:40.960
+accesible?
+¿Es el proceso inclusivo?
+
+00:21:40.960 --> 00:21:44.400
+¿Es el proceso de autoría inclusivo?. Por lo tanto esto
+sólo muestra lo
+
+00:21:44.400 --> 00:21:47.840
+que
+los diferentes
+
+00:21:47.840 --> 00:21:51.360
+estándares e informes cubren.
+
+00:21:51.360 --> 00:21:59.840
+Las dos primeras columnas son VPAT del 
+2.4 internacional y cubren 
+
+00:21:59.840 --> 00:22:04.400
+los tres requerimientos.
+
+00:22:04.400 --> 00:22:10.720
+la parte VPAT de- perdón, la parte WCAG del
+VPAT no cubre lo de fomentar el contenido accesible y
+
+00:22:10.720 --> 00:22:15.200
+luego los creiterios de las herramientas de autoría armonizadas
+retoman lo de fomentar el contenido accesible o prompts.
+
+00:22:15.200 --> 00:22:21.360
+Pero he agregado una segunda marca de verificación debajo de ATAG
+porque incluyen más criterios
+
+00:22:23.679 --> 00:22:28.320
+en detalle.
+Mi favorito es el de prominencia
+
+00:22:28.320 --> 00:22:35.280
+de los prompts. De este modo, los prompts sólo necesitan existir
+en lo que respecta a los estándares de herramientas 
+
+00:22:35.280 --> 00:22:39.200
+de accesibilidad armonizada en la UE y
+los EEUU.
+
+00:22:39.200 --> 00:22:43.440
+ATAG dice que necesitan ser prominentes.
+
+00:22:43.440 --> 00:22:48.159
+Que deben ser igualmente prominentes que las demás
+cosas. Así que pulgares arriba en eso. Queremos eso.
+
+00:22:48.159 --> 00:22:52.240
+Queremos facilitarles las cosas a los autores
+hacer lo correcto.
+
+00:22:52.240 --> 00:22:57.520
+No voy a profundizar en esto ahora mismo.
+Pero en un momento les mostraré el,
+
+00:22:57.520 --> 00:23:00.159
+ya saben, 
+sólo un ejemplo donde pueden ver
+
+00:23:00.159 --> 00:23:05.280
+lo que serían buenas sugerencias.
+Ok, entonces, ya hemos hablado de esto hasta ahora.
+
+00:23:05.280 --> 00:23:08.400
+Sobre el, 
+ya saben,
+
+00:23:08.400 --> 00:23:13.039
+lo que digamos que somos,
+que ustedes son propietarios de un negocio y el director de TI
+
+00:23:13.039 --> 00:23:16.880
+ha elegido un sistema de gestión de contenidos
+y queremos ir y verificar que
+
+00:23:16.880 --> 00:23:20.720
+los productores de ese 
+sistema de gestión de contenidos hayan
+
+00:23:20.720 --> 00:23:25.600
+proporcionado buenas instrucciones, buena
+información sobre
+
+00:23:25.600 --> 00:23:30.159
+ya saben, qué funciona y qué no funciona
+todavía en sus sistemas de gestión de contenido.
+
+00:23:30.159 --> 00:23:35.039
+Ahora verifiquemos eso.
+Paso dos: Verificar lo que el CMS o sistema de gestión de contenido puede
+
+00:23:35.039 --> 00:23:38.640
+hacer.
+
+00:23:38.640 --> 00:23:42.720
+Me gusta esto como punto de partida.
+WordPress
+
+00:23:42.720 --> 00:23:47.200
+enumera un montón de
+informes VPAT. Nuevamente, eso es la
+
+00:23:47.200 --> 00:23:51.039
+plantilla de accesibilidad del producto voluntaria.
+Voy a seguir adelante con esto y hacer click en el
+
+00:23:51.039 --> 00:23:53.520
+enlace
+porque vamos a echar un vistazo a
+
+00:23:53.520 --> 00:23:56.400
+uno de esos informes.
+
+00:23:58.320 --> 00:24:02.240
+Me acabo de dar cuenta que creo que voy a tener que cambiar mi
+pantalla compartida, ¿de acuerdo?
+
+00:24:02.240 --> 00:24:05.840
+Ténganme paciencia mientras
+
+00:24:10.320 --> 00:24:13.200
+cambiamos lo que se comparte.
+
+00:24:13.600 --> 00:24:16.080
+Ok.
+
+00:24:16.080 --> 00:24:21.760
+Voy a revisar el chat
+un momento y ver.
+
+00:24:21.919 --> 00:24:25.679
+De hecho, ¿puedo tener el audio de ...
+es el navegador lo que sale a través
+
+00:24:25.679 --> 00:24:27.840
+aquí?
+
+00:24:29.840 --> 00:24:32.799
+<v Ahmed>Sí, ese es.</v>
+<v Mitchell>Gracias, gracias por confirmar eso.</v>
+
+00:24:32.799 --> 00:24:36.960
+Ok, entonces simplemente seguí el enlace
+https://vpats.wordpress.com
+
+00:24:36.960 --> 00:24:41.200
+y enumera un montón 
+de VPAT's.
+
+00:24:41.200 --> 00:24:44.880
+El enfoque que WordPress ha
+tomado
+
+00:24:44.880 --> 00:24:51.279
+es mostrar los VPATs de los socios y
+contenido.
+
+00:24:51.279 --> 00:24:54.880
+Entonces, voy a elegir 
+los primeros de aquí. Así que el primer problema...
+
+00:24:54.880 --> 00:24:58.840
+El primer VPAT
+va a tener un problema.
+
+00:24:58.840 --> 00:25:03.919
+Y
+recuerden el VPAT 2 punto y algo, como
+
+00:25:03.919 --> 00:25:07.360
+mencioné.
+Lo primero que vemos aquí, es que ni siquiera
+
+00:25:07.360 --> 00:25:12.400
+tiene el número de VPAT. Pero este
+no es el VPAT
+
+00:25:12.400 --> 00:25:16.159
+versión dos. Éste es la versión uno de VPAT.
+Esto es cuando no aún no era
+
+00:25:16.159 --> 00:25:20.480
+internacional. Y de hecho, ni siquiera hace referencia a
+a la guías de accesibilidad del contenido web.
+
+00:25:20.480 --> 00:25:23.840
+Así que eso es lo primero que se debe hacer.
+Así que regresaremos para buscar
+
+00:25:23.840 --> 00:25:28.640
+VPATS específicos y algunas de las cosas
+
+00:25:28.640 --> 00:25:31.919
+que deberían contener. Empezaré por
+resumirlos y haremos algo así como
+
+00:25:31.919 --> 00:25:35.919
+alternar entre
+
+00:25:35.919 --> 00:25:40.240
+los documentos reales y
+algunas de las
+
+00:25:40.840 --> 00:25:45.279
+cosas que
+les aconsejaré
+
+00:25:45.279 --> 00:25:51.360
+deben buscar cuando estén evaluándolos
+Entonces, lo primero que mencioné
+
+00:25:51.360 --> 00:25:55.840
+El informe VPAT, ¿Está completo?
+¿Tiene las cosas que debería tener?
+
+00:25:55.840 --> 00:25:59.120
+En estos días
+debería
+
+00:25:59.120 --> 00:26:04.480
+siempre tener al menos la versión 2.0 VPAT.
+
+00:26:04.480 --> 00:26:07.039
+Porque ese es el mínimo que se necesita
+para cubrir al menos
+
+00:26:07.039 --> 00:26:10.559
+WCAG 2.0 con precisión.
+
+00:26:10.559 --> 00:26:15.760
+Y si están usando WCAG 2.1 como los
+quinientos millones de personas en Europa lo necesitan
+
+00:26:15.760 --> 00:26:21.600
+hacer,
+debería ser la versión 2.3 de VPAT o
+
+00:26:21.600 --> 00:26:26.240
+superior. Ahora está en la versión 2.4.
+Las diferencias son muy leves, así que si ustedes
+
+00:26:26.240 --> 00:26:28.480
+encuentran
+cualquier cosa
+
+00:26:28.480 --> 00:26:34.320
+VPAT 2.3 o superior, ya está todo listo
+para cubrir WCAG con precisión.
+
+00:26:34.320 --> 00:26:37.919
+Bueno, precisión, esa es otra cuestión.
+Tiene las piezas adecuadas para responder
+
+00:26:37.919 --> 00:26:41.600
+a las preguntas.
+Realmente debe aparecer el nombre y
+
+00:26:41.600 --> 00:26:44.880
+versión del producto que fue probado.
+
+00:26:44.880 --> 00:26:50.000
+Obviamente, con las
+características, errores y cambios.
+
+00:26:50.000 --> 00:26:54.159
+Así que si ni siquiera se sabe que ha
+sido probado, la realidad es que pudiera tratarse de una
+
+00:26:54.159 --> 00:27:00.159
+versión previa o alguna más antigua, pero si se
+sabe qué ha sido probado, entonces es posible triangular cuáles
+
+00:27:00.159 --> 00:27:03.279
+son las diferencias.
+Y específicamente para un Sistema
+
+00:27:03.279 --> 00:27:07.120
+Gestor de Contenidos,
+en realidad debe ser así,
+
+00:27:07.120 --> 00:27:11.120
+se debe incluir y presentar un informe 
+sobre los criterios de la herramienta de autoría.
+
+00:27:11.120 --> 00:27:12.960
+Porque,
+
+00:27:12.960 --> 00:27:16.880
+digamos que hay una gama variable en
+la calidad de estos informes y nosotros
+
+00:27:16.880 --> 00:27:20.960
+vamos a analizar un poco más eso.
+Como por ejemplo, ¿cuenta con los
+
+00:27:20.960 --> 00:27:23.919
+requisitos básicos que necesita
+tener?
+
+00:27:23.919 --> 00:27:29.760
+La siguiente pregunta es: ¿Es el informe creíble?
+
+00:27:30.000 --> 00:27:34.880
+¿Dice qué ha sido probado?
+¿Cuál fue el alcance de las pruebas?
+
+00:27:34.880 --> 00:27:38.399
+En sistemas complejos
+es normal hacer pruebas sobre muestras.
+
+00:27:38.399 --> 00:27:41.679
+Entonces, ¿cuál fue la muestra que
+se probó? ¿la muestra fué significativa?
+
+00:27:41.679 --> 00:27:44.320
+Se debería de cubrir
+al menos,
+
+00:27:44.320 --> 00:27:50.640
+un proceso central de
+inicio de sesión,
+
+00:27:50.640 --> 00:27:54.559
+eligiendo plantillas listas para
+la accesibilidad y
+
+00:27:54.559 --> 00:27:58.880
+editar contenido como en
+un editor de bloques. Si se
+
+00:27:58.880 --> 00:28:03.440
+omitiera alguno de esos
+puntos básicos entonces..., no debería ¿cierto?
+
+00:28:03.440 --> 00:28:07.039
+Antes que nada, lo que uno quiere saber es qué
+se incluyó y que no incluyó en la
+
+00:28:07.039 --> 00:28:11.200
+muestra.
+Y nos enfocaremos en estos
+
+00:28:11.200 --> 00:28:14.240
+con más detalle,
+
+00:28:14.240 --> 00:28:19.600
+"Comentarios que justifiquen las puntuaciones."
+Daré una representación visual de eso en un momento.
+
+00:28:19.600 --> 00:28:24.159
+Este tercero, "El auditor es un
+un tercero de buena reputación"
+
+00:28:24.159 --> 00:28:30.159
+Eso no es algo que sea de poca importancia.
+
+00:28:30.159 --> 00:28:34.240
+Hay empresas que prueban sus propios productos,
+y hacen 
+
+00:28:34.240 --> 00:28:39.360
+un buen trabajo.
+Pero si se trata
+
+00:28:39.360 --> 00:28:42.880
+de un tercero nombrado en
+el informe VPAT,
+
+00:28:42.880 --> 00:28:47.600
+eso muestra ambos,
+independencia y además se puede echar un vistazo a
+
+00:28:47.600 --> 00:28:52.159
+esa compañía y decir, ¿son reconocidos
+por hacer un buen trabajo en estos temas?
+
+00:28:52.159 --> 00:28:55.520
+No diría que eso es algo imprescindible, pero
+eso es un punto a favor si se cuenta con ello
+
+00:28:55.520 --> 00:28:59.200
+en términos de credibilidad, especialmente cuando
+uno tiene prisa y ¿quién no tiene prisa?
+
+00:28:59.200 --> 00:29:04.320
+Así que vamos a...
+
+00:29:04.320 --> 00:29:06.640
+Eso primero que mencioné
+
+00:29:07.760 --> 00:29:12.159
+sobre ¿qué fué 
+lo que se probó?, en el caso de
+
+00:29:12.159 --> 00:29:16.159
+los Sistemas de Gestión de Contenidos. No sólo es
+importante la funcionalidad del Sistema Gestor
+
+00:29:16.159 --> 00:29:19.279
+en sí mismo, sino también
+
+00:29:19.279 --> 00:29:23.360
+lo que se crea a partir de él.
+
+00:29:23.360 --> 00:29:27.760
+Y déjenme decirles que
+si se quedan solamente con introducir "hola mundo" o
+
+00:29:27.760 --> 00:29:31.360
+"lorem ipsum" en el CMS, realmente no 
+lo han probando.
+
+00:29:31.360 --> 00:29:35.200
+Tienen que pensar en cuáles son los diferentes tipos de
+elementos de contenido que son pertinentes para
+
+00:29:35.200 --> 00:29:39.120
+la accesibilidad. Y sé que otros
+en este
+
+00:29:39.120 --> 00:29:44.399
+Día de la Accesibilidad de WordPress,
+han cubierto también esta parte.
+
+00:29:44.399 --> 00:29:47.919
+Así que consideren esto como mi
+perspectiva sobre cuáles son algunos tipos clave
+
+00:29:47.919 --> 00:29:51.520
+de contenido:
+imágenes, por supuesto, con texto alternativo;
+
+00:29:51.520 --> 00:29:57.919
+estructura del contenido, como encabezados y listas
+y tablas. Sin olvidar anidarlas.
+
+00:29:57.919 --> 00:30:02.240
+Elementos interactivos como enlaces y botones
+y los formularios. Sin olvidar los mensajes de error de
+
+00:30:02.240 --> 00:30:07.120
+formularios si se utilizan;
+Patrones más complejos, hay muchos
+
+00:30:07.120 --> 00:30:11.360
+ejemplos como los hilos de discusión y menús.
+
+00:30:11.360 --> 00:30:16.559
+Podrían incluirse los videos. El
+producto, el Sistema de Gestión de Contenido
+
+00:30:16.559 --> 00:30:19.679
+probablemente soporta
+videos y probablemente también soporte
+
+00:30:19.679 --> 00:30:24.960
+contenido multilingüe.
+
+00:30:25.120 --> 00:30:29.200
+Una de las cosas que notarán aquí es que es
+posible que su sitio web no incluya
+
+00:30:29.200 --> 00:30:34.000
+todos estos elementos. Y aquí es donde los detalles
+de los informes pueden ser realmente útiles
+
+00:30:34.000 --> 00:30:36.799
+porque podría haber un problema con
+los videos
+
+00:30:36.799 --> 00:30:40.159
+una herramienta en particular podría
+ser realmente mala para los videos.
+
+00:30:40.159 --> 00:30:45.600
+Y se podría elegir de todas formas, porque uno diría:
+"Rara vez, o si acaso alguna vez, usaré videos" o
+
+00:30:45.600 --> 00:30:49.520
+"No necesito contenido multilingüe". Con ello quiero decir
+Esos serían atajos.
+
+00:30:49.520 --> 00:30:53.279
+Uno nunca sabe, uno podría llegar a ser comprometido
+y en el futuro necesitar de esas cosas, pero al menos
+
+00:30:53.279 --> 00:30:58.640
+se puede ser un cliente exigente.
+Entonces dije que el siguiente sería como
+
+00:30:58.640 --> 00:31:04.480
+"¿Las calificaciones coinciden con los comentarios?"
+Para esto, voy a sacar a colación,
+
+00:31:04.480 --> 00:31:07.919
+Adobe, porque trabajé en ello.
+
+00:31:07.919 --> 00:31:12.399
+El que les voy a mostrar, lo hice yo; 
+de hecho, lo escribí yo mismo. Aunque ellos no lo publiquen,
+
+00:31:12.399 --> 00:31:17.760
+y eso está bien,
+esto es
+
+00:31:17.760 --> 00:31:21.279
+conocimiento público que les estoy mostrando. Sé
+que muchas empresas de consultoría
+
+00:31:21.279 --> 00:31:25.600
+mantienen a sus clientes en secreto y el nivel
+de acceso no fue una excepción.
+
+00:31:25.600 --> 00:31:30.240
+Pero estábamos orgullosos de 
+hablar públicamente
+
+00:31:30.240 --> 00:31:34.240
+acerca de nuestra asociación con Adobe, así que no hay
+ningún secreto en particular ahí
+
+00:31:34.240 --> 00:31:38.080
+Lo que vamos a ver aquí,
+y saltaré a
+
+00:31:38.080 --> 00:31:43.679
+la sección de WCAG, es que las guías
+de accesibilidad de contenido web
+
+00:31:43.679 --> 00:31:48.720
+son parte del informe VPAT.
+Y como ejemplo, justo el primer
+
+00:31:48.720 --> 00:31:52.799
+criterio:
+1.1.1 Contenido no textual que habla
+
+00:31:52.799 --> 00:31:55.919
+sobre el texto alternativo para
+imágenes.
+
+00:31:55.919 --> 00:31:59.200
+Bueno, yo escribí esto, así que por supuesto que creo
+es genial.
+
+00:31:59.200 --> 00:32:03.840
+Habla de, por ejemplo
+éste es para el software instalado.
+
+00:32:03.840 --> 00:32:08.399
+En este caso el software era FrameMaker,
+el cuál es de hecho un Gestor de Contenido...
+
+00:32:08.399 --> 00:32:12.159
+Ya sea un Sistema de Gestión de Contenidos
+o no, es una herramienta de autoría y
+
+00:32:12.159 --> 00:32:17.840
+Entonces, "Calificaciones y Comentarios",
+ahora
+
+00:32:17.840 --> 00:32:20.559
+estamos hablando, esa era lo que había
+mencionado. ¿Qué hay sobre las calificaciones y
+
+00:32:20.559 --> 00:32:24.000
+comentarios?
+La calificación o nivel de conformidad aquí fue:
+
+00:32:24.000 --> 00:32:27.200
+parcialmente compatible
+Ahora bien, ¿qué significa eso? Podría ser
+
+00:32:27.200 --> 00:32:31.840
+compatible, parcialmente compatible o no
+compatible. Esos son los tres únicos niveles que
+
+00:32:31.840 --> 00:32:35.440
+informamos. Pero si eso fuera todo lo que
+se reportara, muchas de las cosas
+
+00:32:35.440 --> 00:32:40.799
+resultarían parcialmente compatibles. Y eso puede variar
+desde un pequeño bug hasta
+
+00:32:40.799 --> 00:32:46.399
+como el 40% de todos los sitios web que serían afectados.
+Así que realmente se necesita poner atención
+
+00:32:46.399 --> 00:32:51.200
+a la observación en los comentarios. La observación aquí
+escrita es que la mayoría de las funciones del
+
+00:32:51.200 --> 00:32:54.240
+producto
+no contienen imágenes que
+
+00:32:54.240 --> 00:32:58.559
+requerirían de texto alternativo, pero
+las excepciones incluyen...
+
+00:32:58.559 --> 00:33:01.279
+Entonces, lo que aquí está diciendo,
+en su mayor parte es que ni siquiera hay
+
+00:33:01.279 --> 00:33:05.840
+imágenes en el producto donde esto importaría,
+pero hay un par de casos específicos.
+
+00:33:05.840 --> 00:33:10.240
+Ahora mismo uno pudiera decir: "Sí,
+eso suena como parcialmente
+
+00:33:10.240 --> 00:33:14.640
+soportado, porque funciona en su mayor parte". 
+Y se pudiera incluso ir al
+detalle y trabajar
+
+00:33:14.640 --> 00:33:18.080
+en torno a esos problemas o
+usar scripts del JAWS si se requiriera.
+
+00:33:18.080 --> 00:33:22.399
+De cualquier manera, esta información es útil.
+
+00:33:22.399 --> 00:33:27.600
+Pero esto es importante sólo en términos de orden.
+El segundo punto es posiblemente el primero
+
+00:33:27.600 --> 00:33:33.279
+en prioridad, el cual trata del contenido de autor.
+También es parcialmente compatible. Ok, genial.
+
+00:33:33.279 --> 00:33:38.080
+¿Qué es lo que no puedo hacer con el contenido de autor?
+¿Qué significa eso?
+
+00:33:38.080 --> 00:33:41.440
+Parcialmente compatible
+significa que sólo se puede colocar el texto alternativo
+
+00:33:41.440 --> 00:33:46.000
+en algunas imágenes. ¿Qué sucede aquí? Aquí,
+en este caso, sucede
+
+00:33:46.000 --> 00:33:48.720
+que los autores pueden proporcionar texto
+
+00:33:48.720 --> 00:33:53.200
+alternativo para la mayoría de las imágenes pero
+no para las imágenes de algunos botones en ciertos
+
+00:33:53.200 --> 00:33:56.399
+controles de navegación. Así que de nuevo,
+
+00:33:56.720 --> 00:34:00.640
+desde el punto de vista de la verificación, el sólo
+hacerlo para ver si cuando menos el
+
+00:34:00.640 --> 00:34:04.720
+documento es fidedigno,
+es deseable ver que cuenta con este tipo
+
+00:34:04.720 --> 00:34:08.720
+de detalles aquí. Ahora estos se tratarán de
+diferentes detalles de acuerdo con diferentes situaciones.
+
+00:34:08.720 --> 00:34:12.720
+pero ¿hay alguna explicación de por qué
+se ha otorgado esa calificación? Como si no la hubiera,
+
+00:34:12.720 --> 00:34:16.879
+si se mira esto y se piensa:
+"eso no me dice nada". Es como
+
+00:34:16.879 --> 00:34:20.560
+poner en tela de juicio todo el informe. Pero
+si entonces el informe sí dice algo, hace el
+
+00:34:20.560 --> 00:34:25.200
+informe mucho más creíble
+y con suerte, también proporcionará información útil
+
+00:34:25.200 --> 00:34:28.480
+con la cuál se pueda trabajar.
+
+00:34:31.280 --> 00:34:36.240
+Ahora, hay
+50 criterios de WCAG 2.1 y se
+
+00:34:36.240 --> 00:34:40.639
+tiene prisa y se quiere comparar. Si uno
+tiene un producto en mente que se quiere usar,
+
+00:34:40.639 --> 00:34:42.960
+y se tiene prisa.
+
+00:34:42.960 --> 00:34:46.480
+¿Por dónde empezar ahora?
+Los criterios son importantes pero me gustaría
+
+00:34:46.480 --> 00:34:51.040
+enfocarme en los pesos pesados. ¿A qué me refiero
+con pesos pesados? ​​Criterios que
+
+00:34:51.040 --> 00:34:55.679
+se aplican de la forma más amplia. Así que básicamente
+cada producto
+
+00:34:55.679 --> 00:34:59.599
+tendrá criterios que
+se aplicarán a todas las páginas
+
+00:34:59.599 --> 00:35:04.079
+y pantallas de cada
+herramienta de autoría y al contenido que
+
+00:35:04.079 --> 00:35:08.160
+se produzca.
+
+00:35:08.960 --> 00:35:12.720
+Así que si observan éstos, esta primera lista y
+esto de aquí como el contenido no textual,
+
+00:35:12.720 --> 00:35:17.320
+gráficos de los que acabamos de hablar;
+información y relaciones para
+
+00:35:17.320 --> 00:35:21.119
+la
+estructura de html. Me voy a saltar
+
+00:35:21.119 --> 00:35:26.480
+al cuarto punto, "Nombre, rol, valor"
+para la estructura de elementos interactivos,
+
+00:35:26.480 --> 00:35:31.280
+y luego a este de en medio "Redimensionamiento numérico
+y texto adaptable" para personas con baja visión,
+
+00:35:31.280 --> 00:35:34.400
+especialmente para agrandar el
+contenido
+
+00:35:34.400 --> 00:35:38.480
+y también "los criterios para el teclado" hay una lista
+de ellos.
+
+00:35:38.480 --> 00:35:41.760
+Así que esta lista de aquí es mucho menos
+imponente que
+
+00:35:41.760 --> 00:35:46.160
+la lista completa de 50. Pero de nuevo,
+La lista completa de 50 son los
+
+00:35:46.160 --> 00:35:49.520
+requerimientos obligatorios,
+pero estamos hablando de que aquí abrimos
+
+00:35:49.520 --> 00:35:52.320
+el informe de alguien y entonces ¿por dónde
+comenzar?
+
+00:35:52.320 --> 00:35:57.119
+Esto puede en realidad ser una especie de...
+Uno puede pasar todo el día intentando leer
+
+00:35:57.119 --> 00:36:00.960
+de arriba a abajo y yo lo que
+recomendaría sería comenzar saltando directamente a estos
+
+00:36:00.960 --> 00:36:04.320
+pesos pesados.
+Los criterios de color son interesantes. Son
+
+00:36:04.320 --> 00:36:08.800
+algo especial porque para el contenido
+son súper importantes como el contraste
+
+00:36:08.800 --> 00:36:12.640
+y el uso del color.
+Pero encuentro que para los
+
+00:36:12.640 --> 00:36:17.520
+Sistemas de Gestión, especialmente en ellos
+rara vez se les permite a los
+
+00:36:17.520 --> 00:36:22.160
+autores establecer colores. Me refiero a que
+eso es lo que hacen, el autor debe ser capaz de
+
+00:36:22.160 --> 00:36:25.359
+elegir colores que se ajusten al
+contraste.
+
+00:36:25.359 --> 00:36:29.359
+Pero tienden a ser bastante malos en
+guiar a los autores a hacer eso, así que eso es
+
+00:36:29.359 --> 00:36:33.200
+algo especial y
+algo a tener en cuenta.
+
+00:36:33.200 --> 00:36:36.480
+Yo alentaría a
+todos aquí para
+
+00:36:36.480 --> 00:36:41.359
+hacer ruido y pedir
+una mejor indicación 
+
+00:36:41.359 --> 00:36:46.720
+sobre el uso de colores en los sistemas de autoría.
+Hay también algunos puntos más que dependen del
+
+00:36:46.720 --> 00:36:51.200
+contenido. Los videos pregrabados tienen
+algunos criterios.
+
+00:36:51.200 --> 00:36:55.760
+El texto multilingüe tiene un lenguaje de página
+y lenguaje de las partes.
+
+00:36:55.760 --> 00:36:58.720
+Mensajes de error, si se tienen
+esos y creo que todos estos son bastante
+
+00:36:58.720 --> 00:37:02.560
+importantes. Estos serían mi siguiente
+nivel de pesos pesados. ​​De nuevo y no puedo
+
+00:37:02.560 --> 00:37:07.040
+Repitirlo lo suficiente, todos son necesarios.
+Todos ellos son requeridos.
+
+00:37:07.040 --> 00:37:12.800
+El propósito de esto es decir que quiero hojear un informe y
+ver lo que me dice.
+
+00:37:12.800 --> 00:37:17.760
+Con este objetivo, en algún lugar
+entre 14 y 22 de los 50 puntos
+
+00:37:17.760 --> 00:37:23.839
+les dará un muy buen primer corte al
+leer el informe.
+
+00:37:25.040 --> 00:37:28.880
+¿Y ahora qué pasa con los criterios adicionales
+de las herramientas de autoría?
+
+00:37:28.880 --> 00:37:31.839
+Ya los he resumido y
+no vamos a profundizar en cada uno de ellos.
+
+00:37:31.839 --> 00:37:36.880
+Pero esto es precisamente 
+lo que hay que buscar
+
+00:37:37.839 --> 00:37:43.839
+yo los llamo "armonizados". Y armonizados significa
+que diferentes estándares intentan ser
+
+00:37:43.839 --> 00:37:48.400
+bastante similares. Así, la sección 508 de EE. UU.
+tiene un requisito de indicaciones.
+
+00:37:48.400 --> 00:37:52.079
+Eso es más difícil de ver en los
+requisitos de la UE. Porque los llama guía para
+
+00:37:52.079 --> 00:37:56.320
+la producción de contenido accesible.
+Perdón, guía de contenido para la
+
+00:37:56.320 --> 00:38:00.000
+producción de contenido accesible.
+
+00:38:00.000 --> 00:38:05.119
+También desglosa las
+plantillas,
+
+00:38:05.119 --> 00:38:08.400
+es decir que se identifican las
+plantillas.
+
+00:38:08.400 --> 00:38:14.000
+Ambos también cuentan con un requisito en
+la documentación del producto, que
+
+00:38:14.000 --> 00:38:19.520
+yo diría es
+un atajo con el que se cuenta,
+
+00:38:19.520 --> 00:38:23.680
+desafortunadamente eso
+ni siquiera llega a reportarse.
+
+00:38:23.680 --> 00:38:26.079
+Pero la documentación del producto
+necesita resaltar
+
+00:38:26.079 --> 00:38:29.200
+cuáles son las capacidades
+
+00:38:29.200 --> 00:38:34.880
+de accesibilidad del producto.
+Y lo mencioné antes,
+
+00:38:34.880 --> 00:38:39.359
+que mi favorito es el requerimiento
+prominente de ATAG. Eso es un plus.
+
+00:38:39.359 --> 00:38:42.800
+Eso es un...
+La guía B de ATAG tiene criterios
+
+00:38:42.800 --> 00:38:49.680
+más detallados que se intercalan
+muy bien con los de EE. UU. y la UE y los
+
+00:38:49.680 --> 00:38:53.680
+estándares globales para herramientas de autoría y
+Sistemas de Gestión de Contenido, y simplemente
+
+00:38:53.680 --> 00:38:56.800
+agrega más detalles a algunos como la
+prominencia.
+
+00:38:56.800 --> 00:39:02.079
+Así que ya saben, 
+siempre que les sea posible
+
+00:39:02.079 --> 00:39:07.119
+pregunten y luego examinen si
+
+00:39:07.119 --> 00:39:11.520
+el producto está haciendo eso.
+Se nos está acabando nuestro tiempo, así debería decir que tendré que checar
+
+00:39:11.520 --> 00:39:15.520
+nuestro tiempo para preguntas.
+Voy a permitir
+
+00:39:15.520 --> 00:39:20.240
+casi 10 minutos para preguntas. Así que
+voy a ir un poco más rápido desde aquí.
+
+00:39:21.839 --> 00:39:25.200
+Pruébenlo ustedes mismos.
+Con suerte tienen un informe para que no
+
+00:39:25.200 --> 00:39:29.119
+tengan que probar todo lo que se puede.
+Pueden hacer algunas comprobaciones puntuales y simplemente contrastarlo con la realidad, 
+
+00:39:29.119 --> 00:39:33.119
+¿Por qué?
+porque es fácil exagerar incluso un
+
+00:39:33.119 --> 00:39:37.040
+informe bien redactado.
+He visto esto suceder, "Esto es un
+
+00:39:37.040 --> 00:39:41.280
+gran informe". Y están tan orgullosos de su
+accesibilidad, pero para ser una
+
+00:39:41.280 --> 00:39:45.200
+herramienta de autoría fue realmente difícil de usar.
+Fue como: "oh, supongo que sí se puede hacer.
+
+00:39:45.200 --> 00:39:48.960
+Pero vaya, que es difícil".
+
+00:39:48.960 --> 00:39:54.000
+como cualquier afirmación de marketing, mejor
+vayan y pruébenlo, pero al menos ya saben lo que se está
+
+00:39:54.000 --> 00:39:57.200
+afirmando, así que no se está empezando
+desde cero.
+
+00:39:57.200 --> 00:40:01.119
+Y de nuevo sólo quiero enfatizar
+la importancia de estas guías,
+
+00:40:01.119 --> 00:40:05.119
+especialmente si se tiene
+un grupo de autores de contenido, quiero decir,
+
+00:40:05.119 --> 00:40:08.000
+no hay modo de que se cree un
+sitio web accesible sin una buena
+
+00:40:08.000 --> 00:40:11.599
+guía.
+Simplemente lo hace demasiado difícil. Así que prueben
+
+00:40:11.599 --> 00:40:15.920
+esas indicaciones ustedes mismos y vean si,
+otros en estas
+
+00:40:15.920 --> 00:40:19.920
+series del "día de la accesibilidad 
+de Wordpress", realmente han demostrado
+
+00:40:19.920 --> 00:40:23.839
+cómo hacer eso. Aquí tienen un ejemplo
+de buenas indicaciones. Para aquellos que están
+
+00:40:23.839 --> 00:40:27.040
+desarrollando Sistemas de Gestión de Contenido,
+echen un vistazo al
+
+00:40:27.040 --> 00:40:32.240
+tester de accesibilidad de Microsoft que está integrado
+en el Office.
+
+00:40:32.240 --> 00:40:36.640
+Tiene bastante presencia y ahora está al nivel
+del corrector ortográfico.
+
+00:40:36.640 --> 00:40:40.560
+Se puede dejar encendido todo el tiempo. Eso es
+genial, eso es lo que todos los Sistemas de Gestión de 
+
+00:40:40.560 --> 00:40:44.720
+Contenidos deberían hacer.
+Así que ahora voy a anticiparme a un par de
+
+00:40:44.720 --> 00:40:49.440
+sus preguntas. Entonces sólo díganos "¿Cuáles
+son los mejores Sistemas de Gestión de Contenido
+
+00:40:49.440 --> 00:40:52.960
+para accesibilidad que hay?¿cuáles son?
+WordPress ¿cierto?"
+
+00:40:52.960 --> 00:40:57.280
+No voy a responder eso.
+Esto es como
+
+00:40:57.280 --> 00:41:02.000
+en <i>2001, Odisea en el Espacio</i> diciendo: "HAL,
+por favor, abre las puertas de la cápsula ahora", y
+
+00:41:02.000 --> 00:41:06.319
+HAL dice: "Lo siento Dave, no puedo hacer eso". Lo siento,
+no puedo decirles exactamente cuál es el mejor.
+
+00:41:06.319 --> 00:41:10.000
+No porque los quiera intentar asesinar en el espacio exterior,
+sino porque ninguno de los Sistemas de Gestión de Contenido
+
+00:41:10.000 --> 00:41:14.880
+es perfecto y lo que les vaya a funcionar mejor
+
+00:41:14.880 --> 00:41:20.640
+dependerá de sus necesidades. Así que
+aquí he enlistado algunos enlaces, descarguen
+
+00:41:20.640 --> 00:41:25.200
+las diapositivas. Les daré el enlace para eso
+en un momento más, aquí.
+
+00:41:25.200 --> 00:41:28.880
+Y sólo voy a destacar uno de ellos.
+Este que se encuentra en medio: TextBox Digital.
+
+00:41:28.880 --> 00:41:32.319
+Algunas personas en el Reino Unido
+tienen esto. Esto ayuda...
+
+00:41:32.319 --> 00:41:38.240
+con él se puede filtrar
+por Sistemas de Cestión de contenido y encontrar
+
+00:41:38.240 --> 00:41:40.880
+sus declaraciones de accesibilidad. Es
+realmente genial.
+
+00:41:40.880 --> 00:41:45.839
+volveré a eso en un momento.
+Esto es para después. No iba a ir
+
+00:41:45.839 --> 00:41:50.640
+al detalle sobre esto; pero si
+uno es el comprador, es una gran idea
+
+00:41:50.640 --> 00:41:54.319
+contar con una política de adquisiciones
+no sólo para los Sistemas de Gestión de Contenido,
+
+00:41:54.319 --> 00:41:59.119
+sino para cualquier sitio web o software que se
+alquile o compre,
+
+00:41:59.119 --> 00:42:03.119
+y hay algunos recursos excelentes,
+y abundantes en internet que indican cómo
+
+00:42:03.119 --> 00:42:06.000
+configurar,
+y cómo
+
+00:42:06.000 --> 00:42:10.000
+asegurarse de que uno
+invierta de la manera correcta.
+
+00:42:10.000 --> 00:42:13.119
+Y luego,
+en el lado del proveedor, aquellos que crean
+
+00:42:13.119 --> 00:42:16.880
+los Sistemas de Gestión de Contenido,
+con las declaraciones que hablamos
+
+00:42:16.880 --> 00:42:22.720
+Aquí se muestra cómo formularlas.
+Y aún así ustedes dirán.
+
+00:42:22.720 --> 00:42:26.960
+"Esto es mucho Mitchell pero necesito un
+Sistema de Gstión de Contenido ahora mismo,
+
+00:42:26.960 --> 00:42:30.640
+dime que es lo mínimo".
+Bueno, lo que primero diré será
+
+00:42:30.640 --> 00:42:34.480
+No se salten este punto en absoluto porque
+¿De verdad se necesita tan pronto,
+
+00:42:34.480 --> 00:42:38.560
+que están dispuestos a elegir algo incorrecto?
+Así es, y ahí está el desafío.
+
+00:42:38.560 --> 00:42:41.119
+Hay que
+tomar aire,
+
+00:42:41.119 --> 00:42:45.359
+eligir el sistema correcto y si únicamente
+se pudiera comprobar una cosa,
+
+00:42:45.359 --> 00:42:48.640
+diría, lo siguiente:
+Hay que tomar un sitio web que haya sido
+
+00:42:48.640 --> 00:42:53.040
+producido por el mismo CMS y pedirle a una persona
+que también utilice un lector de pantalla
+
+00:42:53.040 --> 00:42:56.800
+que pruebe ese sitio web. Procurando elegir un sitio web que sea
+parecido al que se quiere hacer.
+
+00:42:56.800 --> 00:43:01.839
+si no se puede hacer eso, entonces sí se necesitan
+hacer más preguntas.
+
+00:43:01.839 --> 00:43:05.440
+Voy a terminar con estas reflexiones...
+
+00:43:05.440 --> 00:43:11.040
+como
+¿Es posible tener CMS totalmente conforme?. Yo diría que
+
+00:43:11.040 --> 00:43:15.280
+sí, eso es posible y aquí hay una
+pregunta que invita a la reflexión:
+
+00:43:15.280 --> 00:43:21.040
+¿Cómo hacerlo?
+Y yo diría,
+
+00:43:21.040 --> 00:43:25.040
+juntos podemos hacerlo, eso es lo que
+toda esta comunidad hará en conjunto:
+
+00:43:25.040 --> 00:43:29.760
+al ser clientes exigentes
+al tener la dedicación que el equipo
+
+00:43:29.760 --> 00:43:34.720
+del core wordpress y otros
+proveedores están poniendo al invertir en esto.
+
+00:43:34.720 --> 00:43:38.720
+Y simplemente seguir trabajando en ello, seguir preguntando
+estás preguntas tipo "¿Cómo?"
+
+00:43:38.720 --> 00:43:44.800
+El "¿cómo?" es la pregunta correcta hasta que terminemos con esto.
+Así que con eso estamos a un par de minutos
+
+00:43:44.800 --> 00:43:49.119
+en el contenido, digo las preguntas que
+si no me equivoco, sí las tenemos
+
+00:43:49.119 --> 00:43:51.920
+seis minutos para preguntas que tendremos
+aquí y nos aseguraremos de que todas
+
+00:43:51.920 --> 00:43:56.000
+ellas sean respondidas más adelante.
+Gracias.
+
+00:43:56.720 --> 00:44:01.680
+<v Ahmed> Muchas gracias Mitchell, esa fué
+una presentación esclarecedora
+
+00:44:01.680 --> 00:44:07.200
+Todos aprendimos mucho hoy 
+y estoy seguro de que la comunidad misma,
+
+00:44:07.200 --> 00:44:11.200
+los organizadores,
+las partes interesadas y las personas que quieren
+
+00:44:11.200 --> 00:44:16.800
+aprender sobre accesibilidad pudieron
+extraer muchos puntos grandiosos de
+
+00:44:16.800 --> 00:44:18.800
+aquí.
+Así que,
+
+00:44:18.800 --> 00:44:24.720
+comenzaremos con la sesión de preguntas y respuestas.
+Tenemos cinco o seis preguntas, así que
+
+00:44:24.720 --> 00:44:28.720
+la primera es
+¿Cuáles son sus recomendaciones para la
+
+00:44:28.720 --> 00:44:35.400
+comunidad que
+construye WordPress para que sea más accesible?
+
+00:44:39.200 --> 00:44:43.040
+<v Mitchell> Primero, quisiera dar un par
+de advertancias por adelantado. Uno, es que yo no soy
+
+00:44:43.040 --> 00:44:46.720
+un experto en WordPress. Así que
+voy a responder eso de una manera más
+
+00:44:46.720 --> 00:44:50.720
+general.
+
+00:44:51.520 --> 00:44:54.160
+Y va ser
+un poco una repetición de lo que ya he dicho,
+
+00:44:54.160 --> 00:44:58.160
+que es que yo creo que las
+indicaciones para autores, las indicaciones para
+
+00:44:58.160 --> 00:45:02.800
+creadores de contenido
+es como que si eso se hiciera bien,
+
+00:45:02.800 --> 00:45:06.640
+eso es lo primero que hay que hacer bien.
+
+00:45:06.640 --> 00:45:08.960
+Yo
+diría
+
+00:45:08.960 --> 00:45:11.359
+que
+estoy
+
+00:45:11.359 --> 00:45:15.520
+bajo la tentación de..., es difícil,
+hacer que la propia interfaz sea accesible 
+
+00:45:15.520 --> 00:45:20.079
+es algo muy importante, casi igual de prioritario.
+Y no se trata sólo de cumplir con los requisitos,
+
+00:45:20.079 --> 00:45:23.920
+sino de hacer la autoría una
+experiencia tan real y sólida como una roca para personas con
+
+00:45:23.920 --> 00:45:26.560
+discapacidad.
+Hay dos cosas geniales que suceden
+
+00:45:26.560 --> 00:45:29.839
+cuando se hace eso:
+La primera es,
+
+00:45:29.839 --> 00:45:33.920
+que se ayuda a resolver la brecha de empleo.
+Personas con discapacidades en todo el mundo
+
+00:45:33.920 --> 00:45:36.640
+son hoy,
+
+00:45:36.640 --> 00:45:39.920
+las estadísticas son sorprendentemente
+consistentes que son empleadas menos
+
+00:45:39.920 --> 00:45:43.359
+de la mitad de la tasa de personas sin
+discapacidades.
+
+00:45:43.359 --> 00:45:48.160
+Y el mundo digital puede resolver eso. Pero
+otra gran manera u otra gran razón
+
+00:45:48.160 --> 00:45:52.640
+para querer hacer
+la experiencia de autoría accesible es que
+
+00:45:52.640 --> 00:45:54.720
+entonces,
+se tiene
+
+00:45:54.720 --> 00:46:00.400
+a personas con discapacidad
+tanto en la redacción como en la verificación de
+
+00:46:00.400 --> 00:46:04.800
+los resultados de su autoría y así que se tiene
+una retroalimentación completa muy positiva de la comunidad
+
+00:46:04.800 --> 00:46:08.960
+en bucle para decirles no sólo cómo hacer
+mejor el proceso de autoría sino cómo
+
+00:46:08.960 --> 00:46:13.040
+mejorar la salida. Porque se tiene a más
+personas con discapacidad examinando
+
+00:46:13.040 --> 00:46:18.079
+esa salida. Así que esta es una respuesta bastante amplia,
+especie de respuesta filosófica
+
+00:46:18.079 --> 00:46:21.839
+y como dije, en realidad yo no soy un
+experto en WordPress, quiero dar un paso atrás
+
+00:46:21.839 --> 00:46:26.319
+y volver a poner wordpress en el contexto de
+herramientas de autoría y gestión de contenido.
+
+00:46:26.319 --> 00:46:31.680
+<v Ahmed> En general, estoy de acuerdo contigo en lo que respecta a los sistemas,
+Mitchell, y así como lo mencionaste
+
+00:46:31.680 --> 00:46:35.760
+que es una comunidad y que deberíamos hacer
+los cambios en conjunto, y por eso es que
+
+00:46:35.760 --> 00:46:39.200
+tú comentario sí tiene impacto.
+Y agrega
+
+00:46:39.200 --> 00:46:43.280
+valor a iniciativas como
+"El Día de la Accesibilidad de Wordpress". Así que la siguiente
+
+00:46:43.280 --> 00:46:47.839
+pregunta es:
+¿Cómo podemos vender la idea o incluso educar
+
+00:46:47.839 --> 00:46:54.400
+a nivel de liderazgo para hacer que
+la accesibilidad sea una prioridad máxima?
+
+00:46:54.560 --> 00:46:59.520
+<v Mitchell> Hay muchas respuestas a esa pregunta
+y sólo voy a tocar un par de
+
+00:46:59.520 --> 00:47:05.520
+puntos.
+Probablemente para todos
+
+00:47:05.520 --> 00:47:08.480
+una respuesta sería ver todas las
+presentaciones de el
+
+00:47:08.480 --> 00:47:11.920
+día de la accesibilidad de Wordpress, porque creo que eso es
+un tema recurrente
+
+00:47:11.920 --> 00:47:14.960
+y,
+
+00:47:16.079 --> 00:47:20.160
+quiero decir,
+es la mejor manera porque
+
+00:47:20.160 --> 00:47:23.280
+uno 
+se preocupa por los usuarios en general, uno se preocupa por
+
+00:47:23.280 --> 00:47:27.359
+que nuestros clientes tengan
+más clientes. Uno no desea abofetear
+
+00:47:27.359 --> 00:47:31.440
+a los clientes en la cara cuando
+vienen y quieren usar el contenido.
+
+00:47:31.440 --> 00:47:35.200
+Así que siempre que se pueda, hay que pensar en ello en
+términos de un enfoque centrado en el usuario,
+
+00:47:35.200 --> 00:47:37.760
+si la cultura de la empresa ya está
+
+00:47:37.760 --> 00:47:42.720
+pensando en los usuarios. Ésta es siempre la mejor manera de
+
+00:47:42.720 --> 00:47:46.559
+comenzar.
+Si eso no les llama la atención
+
+00:47:46.559 --> 00:47:50.480
+hay que
+regresar a las diapositivas con las
+
+00:47:50.480 --> 00:47:55.920
+reglas complejas alrededor del mundo, con los
+requisitos y la legislación 
+
+00:47:55.920 --> 00:48:00.079
+y las
+demandas y asustarlos un poco pero
+
+00:48:00.079 --> 00:48:03.599
+después, una vez que los hayan asustado, hay que volver
+y hacer lo correcto no sólo
+
+00:48:03.599 --> 00:48:06.480
+piensa en las leyes todo el tiempo.
+Esa es la razón
+
+00:48:06.480 --> 00:48:09.680
+para comenzar a hacer lo correcto. Y luego,
+volver a esa primera pregunta, ¿qué
+
+00:48:09.680 --> 00:48:14.880
+podemos hacer por los usuarios?
+<v Ahmed> Absolutamente. Siguiente pregunta:
+
+00:48:14.880 --> 00:48:19.920
+Imagina que no sabes nada sobre
+WordPress y sobre verificar la VPAT.
+
+00:48:19.920 --> 00:48:26.960
+¿Considerarías usarlo como un CMS?
+<v Mitchell>No, no lo he hecho, así que si alguien por favor
+
+00:48:26.960 --> 00:48:31.920
+lo ha visto, avísenme.
+No he visto, en el caso del núcleo de WordPress 
+que cuente con su propio 
+
+00:48:31.920 --> 00:48:35.359
+informe
+VPAT.
+
+00:48:35.359 --> 00:48:38.960
+Así que voy a responder un poco
+de manera diferente.
+
+00:48:38.960 --> 00:48:43.760
+Analizando la declaración de accesibilidad de WordPress,
+que sólo cuenta con un enlace 
+
+00:48:43.760 --> 00:48:46.960
+aquí sólo por cuestiones del tiempo; indiqué
+que éste es donde empieza la
+
+00:48:46.960 --> 00:48:52.160
+página, pero como muchos otros en esta
+serie de presentaciones han hablado y
+
+00:48:52.160 --> 00:48:55.920
+profundizando realmente en cómo
+elegir platillas que estén listas para la accesibilidad,
+
+00:48:55.920 --> 00:49:00.240
+o desarrollar de plantillas propias,
+estar alerta a los plugins que se conocen,
+
+00:49:00.240 --> 00:49:04.400
+hay muchísima información aquí.
+Y se indica qué funciona y qué no.
+
+00:49:04.400 --> 00:49:08.960
+Realmente se ve muy
+transparente,
+
+00:49:08.960 --> 00:49:13.440
+y honesto sobre lo que funciona y lo que no.
+Explica claramente cómo ir
+
+00:49:13.440 --> 00:49:18.880
+y encontrar los problemas conocidos para saber en
+un vistazo si se tiene
+
+00:49:18.880 --> 00:49:25.839
+lo que se está buscando.
+Otra cosa que pasé volando y esto es
+
+00:49:25.839 --> 00:49:28.559
+algo así como
+supongo que tengo que decir que no lo he hecho.
+
+00:49:28.559 --> 00:49:33.520
+es hacer el mismo nivel de profundidad de
+verificación para WordPress que enumeré
+
+00:49:33.520 --> 00:49:36.800
+que cada uno de nosotros debería hacer
+
+00:49:36.800 --> 00:49:42.559
+y eso todavía
+no se ha hecho en
+
+00:49:42.559 --> 00:49:45.119
+años, de cualquier modo.
+
+00:49:45.119 --> 00:49:50.720
+Sé que el editor de bloques Gutenberg
+fue auditado a detalle
+
+00:49:50.720 --> 00:49:55.359
+Así que ese es un ejemplo
+entonces ese es el ejemplo que tomé.
+
+00:49:55.359 --> 00:50:01.440
+Sí eché un vistazo a esa parte y bueno,
+sí, quiero decir, fue auditado por
+
+00:50:01.440 --> 00:50:05.280
+un tercero muy conocido y de buena reputación
+y
+
+00:50:05.280 --> 00:50:08.720
+pude ver que sí cubrió
+todas las diferentes piezas,
+
+00:50:08.720 --> 00:50:12.720
+conocía bien los diferentes requisitos,
+incluyendo las indicaciones bastante bien.
+
+00:50:12.720 --> 00:50:17.520
+Así que, sí, quiero decir, hay muchas cosas que me gustan
+sobre WordPress porque simplemente permite
+
+00:50:17.520 --> 00:50:21.680
+saber dónde están los problemas y así se puede
+trabajar alrededor de ellos y
+
+00:50:21.680 --> 00:50:25.359
+sí,
+así es como respondería
+
+00:50:25.359 --> 00:50:28.480
+Sí, eso es todo.
+
+00:50:28.480 --> 00:50:33.200
+<v Ahmed> Muchas gracias Mitchell.
+Me hubiera encantado continuar con las preguntas y respuestas, pero
+
+00:50:33.200 --> 00:50:38.240
+se nos terminó el tiempo. Así que muchas gracias,
+una vez más. Los animo a que
+
+00:50:38.240 --> 00:50:42.480
+publiquen sus respuestas en nuestro sitio web para que así
+las preguntas que se publiquen 
+
+00:50:42.480 --> 00:50:48.480
+también sean abordadas.
+Y así, llegamos al final de la sesión: "Si es verdad,
+
+00:50:48.480 --> 00:50:53.680
+no es presumir: elegir un CMS pensando en la accesibilidad."
+Quiero agradecer a todos
+
+00:50:53.680 --> 00:50:58.000
+por asistir a esta
+sesión con Mitchell y conmigo. Pueden
+
+00:50:58.000 --> 00:51:01.839
+continuar la conversación usando el
+hashtag WPAD, hashtag WPAD2020 y
+
+00:51:01.839 --> 00:51:07.040
+@wpaccessibility.
+Y no se olviden
+
+00:51:07.040 --> 00:51:11.440
+de asistir a la siguiente plática: "Haciendo
+informes de accesibilidad, accesibles" con
+
+00:51:11.440 --> 00:51:17.280
+Calum Ryan a las 10 am UTC aquí en
+la misma línea conmigo, nos vemos
+
+00:51:17.280 --> 00:51:21.839
+aquí después del descanso.
+nos vemos después Mitchell.
+
+00:51:21.839 --> 00:51:26.760
+Adiós por ahora.
+
+00:51:22.941 --> 00:51:24.764
+<v Mitchell> Muchas gracias. Gracias. Adiós.

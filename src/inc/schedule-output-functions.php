@@ -72,12 +72,14 @@ function wpcsp_social_icon_class( $social_icon ) {
  * @return string
  */
 function wpad_attendees() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( isset( $_GET['reset_cache'] ) && current_user_can( 'manage_options' ) ) {
 		delete_transient( 'wpcs_attendees' );
 	}
 	// get cache.
 	$output = get_transient( 'wpcs_attendees' );
 	if ( $output ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( current_user_can( 'manage_options' ) && isset( $_GET['archive_attendees'] ) ) {
 			$args = array(
 				'ID'           => get_the_ID(),
@@ -169,12 +171,14 @@ function wpcs_shortcode_people( $atts ) {
 		),
 		'fields'     => array( 'ID', 'display_name', 'user_email' ),
 	);
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( isset( $_GET['reset_cache'] ) && current_user_can( 'manage_options' ) ) {
 		delete_transient( 'wpcs_attendees' );
 	}
 	// get all authorized users.
 	$output = ( str_contains( home_url(), 'staging.wpaccessibility.day' ) ) ? false : get_transient( 'wpcs_attendees' );
 	if ( $output ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( current_user_can( 'manage_options' ) && isset( $_GET['archive_attendees'] ) ) {
 			$args = array(
 				'ID'           => get_the_ID(),
@@ -237,6 +241,7 @@ function wpcs_shortcode_people( $atts ) {
  */
 function wpcs_get_sessions() {
 	$post_status = 'publish';
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( ( isset( $_GET['preview'] ) && current_user_can( 'publish_posts' ) ) || ( is_user_logged_in() && isset( $_GET['_ppp'] ) ) ) {
 		$post_status = array( 'draft', 'approved' );
 	}
@@ -267,15 +272,14 @@ function wpcs_get_sessions() {
  * Generate schedule for WP Accessibility Day.
  *
  * @param array  $atts Shortcode attributes.
- * @param string $content Contained content.
  *
  * @return string
  */
-function wpcs_schedule( $atts, $content ) {
+function wpcs_schedule( $atts ) {
 	$output       = array();
 	$is_draft     = ( 'draft' === get_post_status( get_the_ID() ) ) ? true : false;
 	$return       = ( $is_draft ) ? false : get_transient( 'wpcs_schedule' );
-	$reset_cache  = ( isset( $_GET['reset_cache'] ) && current_user_can( 'manage_options' ) );
+	$reset_cache  = ( isset( $_GET['reset_cache'] ) && current_user_can( 'manage_options' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$current_talk = '';
 	if ( $return && ! $reset_cache ) {
 		return $return;
@@ -332,7 +336,7 @@ function wpcs_schedule( $atts, $content ) {
 				// Current time is within the conference span.
 				$begin < time() && time() < $end ) &&
 				// Time of this session equals the current hour and has not ended or it's in the 10 minutes before the next session.
-				( date( 'H' ) === $time && $minute < 45 ) || ( (int) date( 'G' ) === (int) $time - 1 && $minute > 45 ) ) { // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
+				( ( date( 'H' ) === $time && $minute < 45 ) || ( ( (int) date( 'G' ) === (int) $time - 1 ) && $minute > 45 ) ) ) { // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
 				$is_current = true;
 			}
 			if ( $minute < 45 ) { // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
@@ -542,6 +546,7 @@ function wpad_draw_session( $talk, $is_current, $text, $session_id ) {
 	$dayof    = ( $begin < time() && time() < $end ) ? true : false;
 	// The conference ends at 10am, feedback window ends at midnight of the 5th day after.
 	if ( current_user_can( 'manage_options' ) ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$testing = isset( $_GET['testing'] ) ? $_GET['testing'] : false;
 	}
 	$before_close    = ( time() - $end ) < ( ( 4 * DAY_IN_SECONDS ) + ( 14 * HOUR_IN_SECONDS ) ) || 'true' === $testing ? true : false;
@@ -587,8 +592,8 @@ function wpad_draw_session( $talk, $is_current, $text, $session_id ) {
 	$talk_output .= $wrap . $speakers['html'] . $unwrap;
 
 	$session_id_att = sanitize_title( $talk->post_title );
-	$hidden         = ( isset( $_GET['buttonsoff'] ) ) ? '' : 'hidden';
-	$control        = ( isset( $_GET['buttonsoff'] ) ) ? '' : '<button type="button" class="toggle-details" aria-expanded="false"><span class="dashicons-plus dashicons" aria-hidden="true"></span> View Details<span class="screen-reader-text">: ' . $talk->post_title . '</span></button>';
+	$hidden         = ( isset( $_GET['buttonsoff'] ) ) ? '' : 'hidden'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$control        = ( isset( $_GET['buttonsoff'] ) ) ? '' : '<button type="button" class="toggle-details" aria-expanded="false"><span class="dashicons-plus dashicons" aria-hidden="true"></span> View Details<span class="screen-reader-text">: ' . $talk->post_title . '</span></button>'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$current_talk   = '';
 	if ( $is_current ) {
 		$hidden  = '';
@@ -769,8 +774,8 @@ function wpcs_session_speakers( $session_id, $talk_type = 'session' ) {
 				$list[]    = $concat;
 				$talk_html = '';
 
-				echo $talk_html;
-				echo '<div class="wpcsp-session-speaker">
+				echo wp_kses_post( $talk_html );
+				echo wp_kses_post( '<div class="wpcsp-session-speaker">
 					' . $headshot . '
 					<div class="wpcsp-session-speaker-data">
 						<div class="wpcsp-session-speaker-name">
@@ -780,7 +785,7 @@ function wpcs_session_speakers( $session_id, $talk_type = 'session' ) {
 							' . implode( ', ', $title_organization ) . '
 						</div>
 					</div>
-				</div>';
+				</div>' );
 			}
 		}
 		$html .= ob_get_clean();
@@ -813,7 +818,7 @@ function wpcs_session_sponsors( $session_id ) {
 	ob_start();
 
 	if ( $sponsors ) {
-		echo '<div class="wpcs-session-sponsor"><span class="wpcs-session-sponsor-label">Session Sponsored by: </span>' . implode( ', ', $sponsors ) . '</div>';
+		echo wp_kses_post( '<div class="wpcs-session-sponsor"><span class="wpcs-session-sponsor-label">Session Sponsored by: </span>' . implode( ', ', $sponsors ) . '</div>' );
 	}
 	$html = ob_get_clean();
 

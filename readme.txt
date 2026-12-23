@@ -26,10 +26,11 @@ Easily add a custom conference schedule or event schedule (in responsive table f
 == Installation ==
 
 1. **Visit** Plugins > Add New in the WordPress admin dashboard
-2. **Search** for "WP Conference Schedule"
-3. **Install** and then **Activate** WP Conference Schedule from your Plugins page
-4. **Click** on the new menu item "Sessions" to create your first session!
-5. **Read** the documentation to [get started](https://wpconferenceschedule.com/documentation)
+2. **Install and activate** [CMB2](https://wordpress.org/plugins/cmb2/), which Conference Schedule requires for its session and speaker fields
+3. **Search** for "WP Conference Schedule"
+4. **Install** and then **Activate** WP Conference Schedule from your Plugins page
+5. **Click** on the new menu item "Sessions" to create your first session!
+6. **Read** the documentation to [get started](https://wpconferenceschedule.com/documentation)
 
 
 == Changelog ==

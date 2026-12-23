@@ -9,6 +9,7 @@
  * Plugin Name:       Conference Schedule
  * Plugin URI:        https://wpaccessibility.day
  * Description:       Generates people, sponsor, donor, and session post types & displays schedule information.
+ * Requires Plugins:  cmb2
  * Version:           2.2.1
  * Author:            WP Accessibility Day
  * Author URI:        https://wpaccessibility.day
@@ -47,9 +48,7 @@ require_once WPCS_DIR . 'inc/deactivation.php';
 require_once WPCS_DIR . 'inc/uninstall.php';
 require_once WPCS_DIR . 'inc/enqueue-scripts.php';
 require_once WPCS_DIR . 'inc/meta.php';
-require_once WPCS_DIR . 'inc/cmb2/init.php';
 require_once WPCS_DIR . 'inc/cmb-field-select2/cmb-field-select2.php';
-require_once WPCS_DIR . 'inc/cmb2-conditional-logic/cmb2-conditional-logic.php';
 
 add_shortcode( 'schedule', 'wpcs_schedule' );
 add_shortcode( 'donors', 'wpcsp_donors_shortcode' );
@@ -224,6 +223,10 @@ class WPCS_Conference_Schedule {
 	 * @return void
 	 */
 	public function wpcs_session_metabox() {
+
+		if ( ! function_exists( 'new_cmb2_box' ) ) {
+			return;
+		}
 
 		$cmb = new_cmb2_box(
 			array(
@@ -1254,6 +1257,10 @@ add_action( 'cmb2_admin_init', 'wpcsp_sponsor_level_metabox' );
  */
 function wpcsp_speaker_metabox() {
 
+	if ( ! function_exists( 'new_cmb2_box' ) ) {
+		return;
+	}
+
 	$cmb = new_cmb2_box(
 		array(
 			'id'           => 'wpcsp_speaker_metabox',
@@ -1443,6 +1450,10 @@ function wpcsp_speaker_metabox() {
  */
 function wpcsp_donor_metabox() {
 
+	if ( ! function_exists( 'new_cmb2_box' ) ) {
+		return;
+	}
+
 	$cmb = new_cmb2_box(
 		array(
 			'id'           => 'wpcsp_donor_metabox',
@@ -1506,6 +1517,10 @@ function wpcsp_donor_metabox() {
  * @return void
  */
 function wpcsp_media_partner_metabox() {
+
+	if ( ! function_exists( 'new_cmb2_box' ) ) {
+		return;
+	}
 
 	$cmb = new_cmb2_box(
 		array(
@@ -1605,6 +1620,10 @@ function wpcsp_media_partner_metabox() {
  * @return void
  */
 function wpcsp_sponsor_metabox() {
+
+	if ( ! function_exists( 'new_cmb2_box' ) ) {
+		return;
+	}
 
 	$cmb = new_cmb2_box(
 		array(
@@ -1714,6 +1733,10 @@ function wpcsp_sponsor_metabox() {
  * @return void
  */
 function wpcsp_sponsor_level_metabox() {
+
+	if ( ! function_exists( 'new_cmb2_box' ) ) {
+		return;
+	}
 
 	$cmb = new_cmb2_box(
 		array(

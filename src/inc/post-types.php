@@ -310,20 +310,18 @@ function wpcs_cpt_at_glance() {
 		'public'   => true,
 		'_builtin' => false,
 	);
-	$output   = 'object';
-	$operator = 'and';
-
-	$post_types = get_post_types( $args, $output, $operator );
+	$output     = '';
+	$post_types = get_post_types( $args, 'object', 'and' );
 	foreach ( $post_types as $post_type ) {
 		$num_posts = wp_count_posts( $post_type->name );
 		$num       = number_format_i18n( $num_posts->publish );
 		$text      = intval( $num_posts->publish ) > 1 ? $post_type->labels->name : $post_type->labels->singular_name;
 		if ( current_user_can( 'edit_posts' ) ) {
 			$output = '<a href="edit.php?post_type=' . esc_attr( $post_type->name ) . '">' . esc_html( $num ) . ' ' . esc_html( $text ) . '</a>';
-			echo '<li class="post-count ' . esc_attr( $post_type->name ) . '-count">' . $output . '</li>';
+			echo wp_kses_post( '<li class="post-count ' . esc_attr( $post_type->name ) . '-count">' . $output . '</li>' );
 		} else {
 			$output = '<span>' . esc_html( $num ) . ' ' . esc_html( $text ) . '</span>';
-			echo '<li class="post-count ' . esc_attr( $post_type->name ) . '-count">' . $output . '</li>';
+			echo wp_kses_post( '<li class="post-count ' . esc_attr( $post_type->name ) . '-count">' . $output . '</li>' );
 		}
 	}
 }

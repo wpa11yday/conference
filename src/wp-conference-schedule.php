@@ -292,7 +292,7 @@ class WPCS_Conference_Schedule {
 		wp_nonce_field( 'edit-session-info', 'wpcs-meta-session-info' );
 		?>
 		<fieldset>
-			<legend><?php _e( 'Session Schedule', 'wpa-conference' ); ?></legend>
+			<legend><?php esc_html_e( 'Session Schedule', 'wpa-conference' ); ?></legend>
 		<p>
 			<?php
 			// translators: 1. session date 2. session time.

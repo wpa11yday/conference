@@ -60,21 +60,6 @@ add_shortcode( 'wpad', 'wpcs_event_start' );
 add_shortcode( 'social', 'wpcs_social_links' );
 
 /**
- * Redirect low level sponsors singular pages.
- *
- * @return void
- */
-function wpcs_redirect_sponsors() {
-	if ( is_singular( 'wpcsp_sponsor' ) ) {
-		if ( has_term( 'micro', 'wpcsp_sponsor_level' ) ) {
-			wp_redirect( get_option( 'wpcsp_field_sponsors_page_url', home_url() ) );
-			exit;
-		}
-	}
-}
-add_action( 'template_redirect', 'wpcs_redirect_sponsors' );
-
-/**
  * The Conference Schedule output and meta.
  */
 class WPCS_Conference_Schedule {
@@ -185,7 +170,7 @@ class WPCS_Conference_Schedule {
 		$version   = ( str_contains( home_url(), 'staging.wpaccessibility.day' ) ) ? WPCS_VERSION . '-' . wp_rand( 1000, 10000 ) : WPCS_VERSION;
 		$timezones = ( SCRIPT_DEBUG ) ? 'assets/js/conference-time-zones.js' : 'assets/js/conference-time-zones-min.js';
 		$mastodon  = ( SCRIPT_DEBUG ) ? 'assets/js/mastodon-share.js' : 'assets/js/mastodon-share-min.js';
-		wp_enqueue_script( 'wpcs_scripts', plugins_url( $timezones, __FILE__ ), array( 'jquery' ), $version );
+		wp_enqueue_script( 'wpcs_scripts', plugins_url( $timezones, __FILE__ ), array( 'jquery' ), $version, false );
 		wp_enqueue_script( 'mastodon-share', plugins_url( $mastodon, __FILE__ ), array(), $version, true );
 	}
 
@@ -310,7 +295,7 @@ class WPCS_Conference_Schedule {
 		<p>
 			<?php
 			// translators: 1. session date 2. session time.
-			echo sprintf( __( 'Scheduled for %1$s at %2$s', 'wpa-conference' ), esc_html( $session_date ), esc_html( $session_hours . ':' . $session_minutes ) );
+			printf( esc_html__( 'Scheduled for %1$s at %2$s', 'wpa-conference' ), esc_html( $session_date ), esc_html( $session_hours . ':' . $session_minutes ) );
 			?>
 		</p>
 		<p>
@@ -353,7 +338,7 @@ class WPCS_Conference_Schedule {
 		</p>
 		</fieldset>
 		<fieldset>
-			<legend><?php _e( 'Session Recording', 'wpa-conference' ); ?></legend>
+			<legend><?php esc_html_e( 'Session Recording', 'wpa-conference' ); ?></legend>
 			<p>
 				<label for="wpcs-session-youtube"><?php esc_html_e( 'YouTube ID', 'wpa-conference' ); ?></label>
 				<input type="text" id="wpcs-session-youtube" name="wpcs-session-youtube" value="<?php echo esc_attr( $session_youtube ); ?>" />
@@ -571,7 +556,7 @@ class WPCS_Conference_Schedule {
 	public function shortcode_sponsors( $attr, $content ) {
 		$attr = shortcode_atts(
 			array(
-				'link'           => 'none', // 'website' or 'post'.
+				'link'           => 'none', // alternately 'website' or 'post'.
 				'title'          => 'hidden',
 				'content'        => 'hidden',
 				'excerpt_length' => 55,
@@ -587,12 +572,18 @@ class WPCS_Conference_Schedule {
 		$exclude = ( '' !== $attr['exclude'] ) ? explode( ',', $attr['exclude'] ) : array();
 
 		$attr['link'] = strtolower( $attr['link'] );
-		$terms        = get_terms( 'wpcsp_sponsor_level', array( 'get' => 'all' ) );
+		$terms        = get_terms(
+			array(
+				'taxonomy'   => 'wpcsp_sponsor_level',
+				'hide_empty' => false,
+			)
+		);
 		$sortable     = array();
 		foreach ( $terms as $term ) {
 			$sortable[ $term->slug ] = $term;
 		}
-
+		// The content is escaped later with wp_kses_post.
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 		ob_start();
 		?>
 
@@ -702,7 +693,7 @@ class WPCS_Conference_Schedule {
 										wp_trim_words(
 											get_the_content(),
 											absint( $attr['excerpt_length'] ),
-											apply_filters( 'excerpt_more', ' ' . '&hellip;' )
+											apply_filters( 'excerpt_more', ' &hellip;' )
 										)
 									)
 								);
@@ -727,8 +718,9 @@ class WPCS_Conference_Schedule {
 
 		wp_reset_postdata();
 		$content = ob_get_contents();
+		// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		ob_end_clean();
-		return $content;
+		return wp_kses_post( $content );
 	}
 
 	/**
@@ -795,7 +787,7 @@ class WPCS_Conference_Schedule {
 		$speakers_tracks = array();
 		foreach ( $sessions as $session ) {
 			// Get the speaker IDs for all the sessions in the requested tracks.
-			$session_speaker_ids = get_post_meta( $session->ID, '_rwc_cs_speaker_id' );
+			$session_speaker_ids = get_post_meta( $session->ID, '_rwc_cs_speaker_id', false );
 			$speaker_ids         = array_merge( $speaker_ids, $session_speaker_ids );
 
 			// Map speaker IDs to their corresponding tracks.
@@ -1829,7 +1821,8 @@ function wpcs_get_video() {
 		$sign_src = ' data-youtube-sign-src="' . esc_attr( $sign_src ) . '"';
 	}
 	$holder = $sign_src ? '<div class="holder"><p><em>Space for positioning sign language player</em></p></div>' : '';
-	$vts    = ( current_user_can( 'edit_captions' ) || current_user_can( 'manage_options' ) && isset( $_GET['editor'] ) && 'vts' === $_GET['editor'] ) ? '<div id="able-vts"></div>' : '';
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$vts = ( ( current_user_can( 'edit_captions' ) || current_user_can( 'manage_options' ) ) && isset( $_GET['editor'] ) && 'vts' === $_GET['editor'] ) ? '<div id="able-vts"></div>' : '';
 
 	if ( 'true' === get_option( 'wpcs_videos_published' ) ) {
 		$show_videos = true;
@@ -2017,11 +2010,10 @@ function wpcsp_partners_list() {
  * Register the donors shortcode
  *
  * @param array  $atts Shortcode attributes.
- * @param string $content Wrapped content.
  *
  * @return string
  */
-function wpcsp_donors_shortcode( $atts = array(), $content = '' ) {
+function wpcsp_donors_shortcode( $atts = array() ) {
 	$args  = shortcode_atts(
 		array(
 			'term' => '',
@@ -2148,31 +2140,31 @@ function wpcsp_donors_list( $args = array() ) {
 	$donors_query = new WP_Query( $args );
 
 	if ( $donors_query->have_posts() ) {
-		echo '<div class="wpcsp-donors"><ul>';
+		$donors_output = '<div class="wpcsp-donors"><ul>';
 		while ( $donors_query->have_posts() ) {
 			$donors_query->the_post();
-
 			$donor_company = get_post_meta( get_the_ID(), 'wpcsp_donor_company', true );
 			$donor_city    = get_post_meta( get_the_ID(), 'wpcsp_donor_city', true );
 			$donor_state   = get_post_meta( get_the_ID(), 'wpcsp_donor_state', true );
 			$donor_country = get_post_meta( get_the_ID(), 'wpcsp_donor_country', true );
 
-			echo '<li>';
-			echo '<span class="donor-name">' . get_the_title();
+			$donors_output .= '<li>';
+			$donors_output .= '<span class="donor-name">' . esc_html( get_the_title() );
 			if ( ! empty( $donor_company ) ) {
-				echo ', ' . esc_html( $donor_company );
+				$donors_output .= ', ' . esc_html( $donor_company );
 			}
-			echo '</span>';
+			$donors_output .= '</span>';
 
 			if ( ! empty( $donor_city ) || ! empty( $donor_state ) || ! empty( $donor_country ) ) {
-				echo '<span class="donor-location">';
+				$donors_output .= '<span class="donor-location">';
 				$location_parts = array_filter( array( $donor_city, $donor_state, $donor_country ) );
-				echo implode( ', ', array_map( 'esc_html', $location_parts ) );
-				echo '</span>';
+				$donors_output .= implode( ', ', array_map( 'esc_html', $location_parts ) );
+				$donors_output .= '</span>';
 			}
-			echo '</li>';
+			$donors_output .= '</li>';
 		}
-		echo '</ul></div>';
+		$donors_output .= '</ul></div>';
+		echo wp_kses_post( $donors_output );
 		wp_reset_postdata();
 	}
 }
@@ -2272,7 +2264,7 @@ function wpcs_dashboard_widget_handler() {
 	}
 	$output = '<ul>' . $output . '</ul>';
 
-	echo $output;
+	echo wp_kses_post( $output );
 }
 
 /**
@@ -2281,6 +2273,7 @@ function wpcs_dashboard_widget_handler() {
  * @return string headers & text for iCal event.
  */
 function wpad_send_vcal() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$session_id = isset( $_GET['vcal'] ) ? absint( $_GET['vcal'] ) : false;
 	if ( ! $session_id || ! 'wpcs_session' === get_post_type( $session_id ) ) {
 		return;
@@ -2343,15 +2336,17 @@ function wpad_google_cal( $session_id ) {
 
 	$args = array(
 		'dates'   => "$start/$end",
-		'sprop'   => 'website:' . $url,
-		'text'    => urlencode( "$list: $title" ),
-		'sprop'   => 'name:' . urlencode( get_bloginfo( 'name' ) . ' ' . $year ),
-		'details' => urlencode( wp_unslash( trim( $excerpt ) ) ),
+		'text'    => rawurlencode( "$list: $title" ),
+		'sprop'   => 'name:' . rawurlencode( get_bloginfo( 'name' ) . ' ' . $year ),
+		'details' => rawurlencode( wp_unslash( trim( $excerpt ) ) ),
 		'sf'      => 'true',
 		'output'  => 'xml',
 	);
+	// add query arg doesn't support multiple parameters with the same key.
+	$url  = add_query_arg( $args, $source );
+	$url .= '&sprop=' . rawurlencode( 'website:' . $url );
 
-	return add_query_arg( $args, $source );
+	return $url;
 }
 
 /**
@@ -2378,8 +2373,8 @@ function wpad_outlook_cal( $session_id ) {
 		'allday'  => 'false',
 		'startdt' => $start,
 		'enddt'   => $end,
-		'subject' => urlencode( "$list: $title" ),
-		'body'    => urlencode( wp_unslash( trim( $excerpt ) ) ),
+		'subject' => rawurlencode( "$list: $title" ),
+		'body'    => rawurlencode( wp_unslash( trim( $excerpt ) ) ),
 	);
 
 	return add_query_arg( $args, $source );
@@ -2468,9 +2463,8 @@ function wpad_add_calendar_links( $session_id ) {
  * Add custom box to Quick Edit.
  *
  * @param string $field_name Field name.
- * @param string $post_type Post type.
  */
-function wpad_add_custom_quick_edit( $field_name, $post_type ) {
+function wpad_add_custom_quick_edit( $field_name ) {
 	if ( 'conference_session_video' === $field_name ) {
 		?>
 		<fieldset class="inline-edit-col-right">
@@ -2492,26 +2486,36 @@ function wpad_add_custom_quick_edit( $field_name, $post_type ) {
 		<?php
 	}
 }
-add_action( 'quick_edit_custom_box', 'wpad_add_custom_quick_edit', 10, 2 );
+add_action( 'quick_edit_custom_box', 'wpad_add_custom_quick_edit', 10, 1 );
 
 /**
  * Save custom quick edit fields.
  *
- * @param int $post_id ID for current post.
+ * @param int     $post_id ID for current post.
+ * @param WP_Post $post Post object.
  */
-function wpad_save_custom_quick_edit( $post_id ) {
+function wpad_save_custom_quick_edit( $post_id, $post ) {
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 		return;
 	}
 
-	if ( isset( $_POST['wpad_youtube_id'] ) ) {
-		update_post_meta( $post_id, '_wpcs_youtube_id', sanitize_text_field( $_POST['wpad_youtube_id'] ) );
+	if ( wp_is_post_revision( $post_id ) || 'revision' === $post->post_type ) {
+		return;
 	}
-	if ( isset( $_POST['wpad_asl_id'] ) ) {
-		update_post_meta( $post_id, '_wpcs_asl_id', sanitize_text_field( $_POST['wpad_asl_id'] ) );
+
+	if ( empty( $_POST['_inline_edit'] ) ) {
+		return;
+	}
+	if ( check_ajax_referer( 'inlineeditnonce', '_inline_edit' ) ) {
+		if ( isset( $_POST['wpad_youtube_id'] ) ) {
+			update_post_meta( $post_id, '_wpcs_youtube_id', sanitize_text_field( $_POST['wpad_youtube_id'] ) );
+		}
+		if ( isset( $_POST['wpad_asl_id'] ) ) {
+			update_post_meta( $post_id, '_wpcs_asl_id', sanitize_text_field( $_POST['wpad_asl_id'] ) );
+		}
 	}
 }
-add_action( 'save_post', 'wpad_save_custom_quick_edit' );
+add_action( 'save_post', 'wpad_save_custom_quick_edit', 10, 2 );
 
 /**
  * Enqueue custom scripts for saving quick edit fields.
@@ -2519,8 +2523,10 @@ add_action( 'save_post', 'wpad_save_custom_quick_edit' );
  * @param string $hook Hook for current post context.
  */
 function wpad_enqueue_quickedit_scripts( $hook ) {
-	if ( 'edit.php' === $hook && isset( $_GET['post_type'] ) && 'wpcs_session' === $_GET['post_type'] ) {
-		wp_enqueue_script( 'wpad-quick-edit', plugins_url( 'assets/js/admin-edit.js', __FILE__ ), false, null, true );
+	$screen = get_current_screen();
+	if ( 'edit.php' === $hook && 'edit' === $screen->base && 'wpcs_session' === $screen->post_type ) {
+		$version = filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/admin-edit.js' );
+		wp_enqueue_script( 'wpad-quick-edit', plugins_url( 'assets/js/admin-edit.js', __FILE__ ), false, $version, true );
 	}
 }
 add_action( 'admin_enqueue_scripts', 'wpad_enqueue_quickedit_scripts' );

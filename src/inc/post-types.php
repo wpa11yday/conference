@@ -16,6 +16,21 @@ function wpcs_flush_rewrites() {
 	flush_rewrite_rules(); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.flush_rewrite_rules_flush_rewrite_rules
 }
 
+/**
+ * Redirect low level sponsors singular pages.
+ *
+ * @return void
+ */
+function wpcs_redirect_sponsors() {
+	if ( is_singular( 'wpcsp_sponsor' ) ) {
+		if ( has_term( 'micro', 'wpcsp_sponsor_level' ) ) {
+			wp_safe_redirect( get_option( 'wpcsp_field_sponsors_page_url', home_url() ) );
+			exit;
+		}
+	}
+}
+add_action( 'template_redirect', 'wpcs_redirect_sponsors' );
+
 add_action( 'init', 'wpcs_register_post_types' );
 /**
  * Registers the custom post types, runs during init.

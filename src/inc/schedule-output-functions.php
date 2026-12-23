@@ -271,7 +271,7 @@ function wpcs_get_sessions() {
 /**
  * Generate schedule for WP Accessibility Day.
  *
- * @param array  $atts Shortcode attributes.
+ * @param array $atts Shortcode attributes.
  *
  * @return string
  */
@@ -775,17 +775,19 @@ function wpcs_session_speakers( $session_id, $talk_type = 'session' ) {
 				$talk_html = '';
 
 				echo wp_kses_post( $talk_html );
-				echo wp_kses_post( '<div class="wpcsp-session-speaker">
-					' . $headshot . '
-					<div class="wpcsp-session-speaker-data">
-						<div class="wpcsp-session-speaker-name">
-							' . $full_name . '
+				echo wp_kses_post(
+					'<div class="wpcsp-session-speaker">
+						' . $headshot . '
+						<div class="wpcsp-session-speaker-data">
+							<div class="wpcsp-session-speaker-name">
+								' . $full_name . '
+							</div>
+							<div class="wpcsp-session-speaker-title-organization">
+								' . implode( ', ', $title_organization ) . '
+							</div>
 						</div>
-						<div class="wpcsp-session-speaker-title-organization">
-							' . implode( ', ', $title_organization ) . '
-						</div>
-					</div>
-				</div>' );
+					</div>'
+				);
 			}
 		}
 		$html .= ob_get_clean();

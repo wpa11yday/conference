@@ -110,7 +110,7 @@ function wpcsp_social_block( $post_ID, $heading = '', $level = 'h2', $button = '
 /**
  * Shortcode handler for social blocks. All attributes are optional.
  *
- * @param array  $atts Shortcode attributes. [ 'post_id' => int, 'heading' => heading text, 'level' => h2, h3, etc. ].
+ * @param array $atts Shortcode attributes. [ 'post_id' => int, 'heading' => heading text, 'level' => h2, h3, etc. ].
  *
  * @return string
  */

@@ -310,3 +310,102 @@ function wpcsp_sanitize_field_sponsor_page_url( $redirect ) {
 		return '';
 	}
 }
+
+
+/**
+ * Add the shortcode documentation dashboard widget.
+ *
+ * @return void
+ */
+function wpcs_dashboard_widget() {
+	wp_add_dashboard_widget( 'wpcs_dashboard_widget', __( 'WPAD Shortcodes', 'wpa-conference' ), 'wpcs_dashboard_widget_handler' );
+}
+add_action( 'wp_dashboard_setup', 'wpcs_dashboard_widget' );
+
+/**
+ * Output the Dashboard shortcode documentation widget.
+ *
+ * @return void
+ */
+function wpcs_dashboard_widget_handler() {
+	$shortcodes = array(
+		'schedule'      => array(
+			'function' => 'wpcs_schedule',
+			'args'     => array(
+				'start' => array(
+					'type'        => 'integer',
+					'default'     => '15',
+					'description' => 'The UTC time in hours when the event starts.',
+				),
+			),
+		),
+		'donors'        => array(
+			'function' => 'wpcsp_donors_shortcode',
+			'args'     => array(),
+		),
+		'microsponsors' => array(
+			'function' => 'wpcs_display_microsponsors',
+			'args'     => array(),
+		),
+		'attendees'     => array(
+			'function' => 'wpad_attendees',
+			'args'     => array(),
+		),
+		'able'          => array(
+			'function' => 'wpcs_get_video',
+			'args'     => array(),
+		),
+		'wpad'          => array(
+			'function' => 'wpcs_event_start',
+			'args'     => array(
+				'format'   => array(
+					'type'        => 'string',
+					'default'     => 'H:i',
+					'description' => 'A datetime format in PHP DateTimeInterface syntax.',
+				),
+				'fallback' => array(
+					'type'        => 'string',
+					'default'     => 'Fall 2024',
+					'description' => 'A string for when no event date is defined',
+				),
+				'dashicon' => array(
+					'type'        => 'string',
+					'default'     => '',
+					'description' => 'A dashicon slug to prepend to the output',
+				),
+				'time'     => array(
+					'type'        => 'string',
+					'default'     => '',
+					'description' => 'A date and time parsable by `strtotime()`',
+				),
+			),
+		),
+		'wpcs_sponsors' => array(
+			'function' => '$this->shortcode_sponsors',
+			'args'     => array(),
+		),
+		'wpcs_speakers' => array(
+			'function' => '$this->shortcode_speakers',
+			'args'     => array(),
+		),
+		'logo'          => array(
+			'function' => 'wpad_site_logo',
+			'args'     => array(),
+		),
+	);
+
+	$output = '';
+	foreach ( $shortcodes as $code => $attributes ) {
+		$output .= '<li><code>[' . $code . ']</code>/<code>' . $attributes['function'] . '()</code><ul style="padding: 1rem">';
+		if ( isset( $attributes['args'] ) ) {
+			foreach ( $attributes['args'] as $arg => $info ) {
+				$output .= '<li><code>' . $arg . '="' . $info['default'] . '"</code></li>';
+				$output .= '<li><p><code>' . $info['type'] . '</code>: ' . $info['description'] . '</p></li>';
+			}
+		}
+		$output .= '</ul></li>';
+	}
+	$output = '<ul>' . $output . '</ul>';
+
+	echo wp_kses_post( $output );
+}

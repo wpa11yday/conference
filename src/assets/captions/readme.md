@@ -2,7 +2,7 @@
 
 ## 2020
 
-7 completed translations.
+9 completed translations.
 
 1. So how do I know if my WordPress website is accessible?
 1. Unmeasurable Accessibility: The Case for Inclusive Design
@@ -27,9 +27,11 @@
 1. Your CMS is an Accessibility Assistant
 	- Spanish; Jordan Gilavert
 1. If it's true it ain't bragging! Choosing a CMS for accessibility
+	- Spanish; Luz Zuniga
 1. Making accessible accessibility reports
 1. Digital Transformation or Social Digital Transformation?
 1. The Case For Captions
+	- Spanish; Amalia Llarín
 1. Developers Unite: Navigating Accessibility in WordPress
 1. COGA, Scoring, and Process: What's coming in WCAG 2.2 and Silver
 1. Policy versus Practice: The International Case for Digital Accessibility
@@ -259,7 +261,7 @@
 
 ## 2025
 
-39 completed translations.
+42 completed translations.
 
 1. Opening Remarks
 2. Accessible Design Patterns for 2025
@@ -278,6 +280,7 @@
   	- French; Debora Ermel
 7. Audio Accessibility in WordPress
   	- Spanish; Luz Zuniga
+  	- French; María Paz Maureira
 8. Accessibility Lawsuits and WordPress: The Violations Every Business Needs to Know
   	- Spanish; Sidney del Rocio
   	- French; Andy Amado
@@ -313,8 +316,10 @@
   	- French; Andy Amado
 19. Accessibility isn't Extra Work. It's Risk Management.
   	- Spanish; Amalia Llarín
+  	- French; Céline Rey-Greffier
 20. The Art of Accessibility: Making Documents Delightfully Inclusive
   	- Spanish; Diana Córdoba Gómez
+  	- French; Diana Khalipina
 21. Invisible Until it Hurts: Rethinking Brand Design Through the Lens of Accessibility
   	- Spanish; Luz Zuniga
 22. A "Game"-Changing Approach to Accessibility Education

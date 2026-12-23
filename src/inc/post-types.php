@@ -531,7 +531,7 @@ function wpcsp_partners_list() {
 /**
  * Register the donors shortcode
  *
- * @param array  $atts Shortcode attributes.
+ * @param array $atts Shortcode attributes.
  *
  * @return string
  */

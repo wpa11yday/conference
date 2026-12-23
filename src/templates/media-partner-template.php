@@ -29,11 +29,11 @@ get_header(); ?>
 							</div>
 						</div>
 						<?php
-						$link = get_post_meta( get_the_ID(), 'wpcsp_website_url', true );
+						$partner_link = get_post_meta( get_the_ID(), 'wpcsp_website_url', true );
 						?>
 						<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
 							<div class="wp-block-button is-style-fill">
-								<a class="wp-block-button__link wp-element-button" href="<?php echo esc_attr( $link ); ?>">Visit <?php the_title(); ?></span></a>
+								<a class="wp-block-button__link wp-element-button" href="<?php echo esc_attr( $partner_link ); ?>">Visit <?php the_title(); ?></span></a>
 							</div>
 						</div>
 					</div><!-- .entry-content -->

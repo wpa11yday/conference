@@ -306,7 +306,7 @@ add_action( 'dashboard_glance_items', 'wpcs_cpt_at_glance' );
  * @return void
  */
 function wpcs_cpt_at_glance() {
-	$args     = array(
+	$args       = array(
 		'public'   => true,
 		'_builtin' => false,
 	);
@@ -409,3 +409,75 @@ function wpcs_disable_gutenberg( $current_status, $post_type ) {
 	return $current_status;
 }
 add_filter( 'use_block_editor_for_post_type', 'wpcs_disable_gutenberg', 10, 2 );
+
+/**
+ * Add custom box to Quick Edit.
+ *
+ * @param string $field_name Field name.
+ */
+function wpad_add_custom_quick_edit( $field_name ) {
+	if ( 'conference_session_video' === $field_name ) {
+		?>
+		<fieldset class="inline-edit-col-right">
+			<div class="inline-edit-col">
+				<label id="edit_youtube_id"><span class="title"><?php esc_html_e( 'YouTube ID', 'wpa-conference' ); ?></span></label>
+				<input class="widefat" type="text" id="edit_youtube_id" name="wpad_youtube_id" value="">
+			</div>
+		</fieldset>
+		<?php
+	}
+	if ( 'conference_session_asl' === $field_name ) {
+		?>
+		<fieldset class="inline-edit-col-right">
+			<div class="inline-edit-col">
+				<label id="edit_asl_id"><span class="title"><?php esc_html_e( 'ASL ID', 'wpa-conference' ); ?></span></label>
+				<input class="widefat" type="text" id="edit_asl_id" name="wpad_asl_id" value="">
+			</div>
+		</fieldset>
+		<?php
+	}
+}
+add_action( 'quick_edit_custom_box', 'wpad_add_custom_quick_edit', 10, 1 );
+
+/**
+ * Save custom quick edit fields.
+ *
+ * @param int     $post_id ID for current post.
+ * @param WP_Post $post Post object.
+ */
+function wpad_save_custom_quick_edit( $post_id, $post ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+
+	if ( wp_is_post_revision( $post_id ) || 'revision' === $post->post_type ) {
+		return;
+	}
+
+	if ( empty( $_POST['_inline_edit'] ) ) {
+		return;
+	}
+	if ( check_ajax_referer( 'inlineeditnonce', '_inline_edit' ) ) {
+		if ( isset( $_POST['wpad_youtube_id'] ) ) {
+			update_post_meta( $post_id, '_wpcs_youtube_id', sanitize_text_field( $_POST['wpad_youtube_id'] ) );
+		}
+		if ( isset( $_POST['wpad_asl_id'] ) ) {
+			update_post_meta( $post_id, '_wpcs_asl_id', sanitize_text_field( $_POST['wpad_asl_id'] ) );
+		}
+	}
+}
+add_action( 'save_post', 'wpad_save_custom_quick_edit', 10, 2 );
+
+/**
+ * Enqueue custom scripts for saving quick edit fields.
+ *
+ * @param string $hook Hook for current post context.
+ */
+function wpad_enqueue_quickedit_scripts( $hook ) {
+	$screen = get_current_screen();
+	if ( 'edit.php' === $hook && 'edit' === $screen->base && 'wpcs_session' === $screen->post_type ) {
+		$version = filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/admin-edit.js' );
+		wp_enqueue_script( 'wpad-quick-edit', plugins_url( 'assets/js/admin-edit.js', __FILE__ ), false, $version, true );
+	}
+}
+add_action( 'admin_enqueue_scripts', 'wpad_enqueue_quickedit_scripts' );

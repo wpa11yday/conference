@@ -476,7 +476,7 @@ add_action( 'save_post', 'wpad_save_custom_quick_edit', 10, 2 );
 function wpad_enqueue_quickedit_scripts( $hook ) {
 	$screen = get_current_screen();
 	if ( 'edit.php' === $hook && 'edit' === $screen->base && 'wpcs_session' === $screen->post_type ) {
-		$version = filemtime( trailingslashit( WPCS_DIR )  . 'assets/js/admin-edit.js' );
+		$version = filemtime( trailingslashit( WPCS_DIR ) . 'assets/js/admin-edit.js' );
 		wp_enqueue_script( 'wpad-quick-edit', plugins_url( 'assets/js/admin-edit.js', __FILE__ ), false, $version, true );
 	}
 }

@@ -5,6 +5,9 @@
  * @package wpcsp
  */
 
+/**
+ * Plugin integration tests.
+ */
 class Test_Plugin extends WP_UnitTestCase {
 	/**
 	 * Verify the plugin is loaded and initialized.

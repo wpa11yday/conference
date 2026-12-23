@@ -30,11 +30,11 @@ function wpcsp_post_information( $post_ID ) {
  */
 function wpcsp_create_urls( $post_ID ) {
 	$data     = wpcsp_post_information( $post_ID );
-	$twitter  = 'https://x.com/intent/tweet?text=' . urlencode( $data['title'] ) . '&url=' . urlencode( $data['url'] );
-	$facebook = 'https://www.facebook.com/sharer/sharer.php?u=' . urlencode( $data['url'] );
-	$linkedin = 'https://www.linkedin.com/sharing/share-offsite/?url=' . urlencode( $data['url'] );
+	$twitter  = 'https://x.com/intent/tweet?text=' . rawurlencode( $data['title'] ) . '&url=' . rawurlencode( $data['url'] );
+	$facebook = 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $data['url'] );
+	$linkedin = 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode( $data['url'] );
 	$mastodon = '#';
-	$bluesky  = 'https://bsky.app/intent/compose?text=' . urlencode( $data['title'] ) . ' ' . urlencode( $data['url'] );
+	$bluesky  = 'https://bsky.app/intent/compose?text=' . rawurlencode( $data['title'] ) . ' ' . rawurlencode( $data['url'] );
 
 	return array(
 		'facebook' => $facebook,
@@ -111,11 +111,10 @@ function wpcsp_social_block( $post_ID, $heading = '', $level = 'h2', $button = '
  * Shortcode handler for social blocks. All attributes are optional.
  *
  * @param array  $atts Shortcode attributes. [ 'post_id' => int, 'heading' => heading text, 'level' => h2, h3, etc. ].
- * @param string $content Enclosed content. Unused attribute.
  *
  * @return string
  */
-function wpcs_social_links( $atts = array(), $content = '' ) {
+function wpcs_social_links( $atts = array() ) {
 	$args = shortcode_atts(
 		array(
 			'post_id' => get_the_ID(),

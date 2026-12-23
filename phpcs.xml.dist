@@ -4,9 +4,17 @@
 	<rule ref="PHPCompatibility"/>
 	<config name="testVersion" value="8.1-"/>
 	<config name="minimum_wp_version" value="6.7"/>
+	<rule ref="WordPress-Extra"/>
 	<rule ref="WordPress-Core">
 		<exclude name="WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase"/>
 		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+	</rule>
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="edit_captions"/>
+			</property>
+		</properties>
 	</rule>
 	<rule ref="WordPress-Docs" />
 	<rule ref="WordPress.WP.I18n" />

@@ -481,3 +481,212 @@ function wpad_enqueue_quickedit_scripts( $hook ) {
 	}
 }
 add_action( 'admin_enqueue_scripts', 'wpad_enqueue_quickedit_scripts' );
+
+/**
+ * Execute the partners shortcode
+ *
+ * @return string
+ */
+function wpcsp_partners_shortcode() {
+	ob_start();
+	wpcsp_partners_list();
+	return ob_get_clean();
+}
+
+/**
+ * Function to retrieve and display the list of partners
+ */
+function wpcsp_partners_list() {
+	$args = array(
+		'post_type'      => 'wpcsp_media_partner',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'orderby'        => 'title',
+		'order'          => 'ASC',
+	);
+
+	$query = new WP_Query( $args );
+
+	if ( $query->have_posts() ) {
+		echo '<div class="wpcsp-partners"><ul>';
+		while ( $query->have_posts() ) {
+			$query->the_post();
+
+			echo '<li class="' . esc_attr( sanitize_title( get_the_title() ) ) . '">';
+			echo '<a href="' . esc_url( get_the_permalink() ) . '">';
+			echo '<figure>';
+			the_post_thumbnail( 'medium', array( 'alt' => '' ) );
+			echo '<figcaption>';
+			the_title();
+			echo '</figcaption>';
+			echo '</figure>';
+			echo '</a>';
+			echo '</li>';
+		}
+		echo '</ul></div>';
+		wp_reset_postdata();
+	}
+}
+
+/**
+ * Register the donors shortcode
+ *
+ * @param array  $atts Shortcode attributes.
+ *
+ * @return string
+ */
+function wpcsp_donors_shortcode( $atts = array() ) {
+	$args  = shortcode_atts(
+		array(
+			'term' => '',
+		),
+		$atts,
+		'donors'
+	);
+	$query = array();
+	if ( ! empty( $args['term'] ) ) {
+		$query = array(
+			'tax_query' => array(
+				array(
+					'taxonomy' => 'wpcsp_donor_campaign',
+					'field'    => 'slug',
+					'terms'    => $args['term'],
+				),
+			),
+		);
+	}
+	ob_start();
+	wpcsp_donors_list( $query );
+	return ob_get_clean();
+}
+
+
+/**
+ * Fetch conference attendees from Gravity Forms data.
+ */
+function wpad_get_attendees() {
+	global $wpdb;
+	$attendees = array();
+	$query     = "SELECT * FROM {$wpdb->prefix}gf_entry WHERE form_id = 34";
+	$entries   = $wpdb->get_results( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+	foreach ( $entries as $entry ) {
+		$meta = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}gf_entry_meta WHERE entry_id = %d", $entry->id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared DB is known.
+		$data = array(
+			'first_name' => '',
+			'last_name'  => '',
+			'email'      => '',
+			'company'    => '',
+			'city'       => '',
+			'state'      => '',
+			'country'    => '',
+			'job_title'  => '',
+			'website'    => '',
+			'twitter'    => '',
+			'linkedin'   => '',
+			'profile'    => '',
+			'type'       => '',
+			'attendee'   => '',
+		);
+		foreach ( $meta as $value ) {
+			switch ( $value->meta_key ) {
+				case '1.3':
+					$data['first_name'] = $value->meta_value;
+					break;
+				case '1.6':
+					$data['last_name'] = $value->meta_value;
+					break;
+				case '25':
+					$data['email'] = $value->meta_value;
+					break;
+				case '6':
+					$data['company'] = $value->meta_value;
+					break;
+				case '7.3':
+					$data['city'] = $value->meta_value;
+					break;
+				case '7.4':
+					$data['state'] = $value->meta_value;
+					break;
+				case '7.6':
+					$data['country'] = $value->meta_value;
+					break;
+				case '5':
+					$data['job_title'] = $value->meta_value;
+					break;
+				case '17':
+					$data['twitter'] = $value->meta_value;
+					break;
+				case '18':
+					$data['linkedin'] = $value->meta_value;
+					break;
+				case '19':
+					$data['website'] = $value->meta_value;
+					break;
+				case '45':
+					$data['profile'] = $value->meta_value;
+					break;
+				case '11':
+					$data['type'] = $value->meta_value; // type of ticket.
+					break;
+				case '20':
+					$data['attendee'] = $value->meta_value; // public attendee.
+					break;
+			}
+		}
+		$attendee_key = sanitize_key( $data['last_name'] . '-' . $data['first_name'] . '-' . $data['email'] );
+
+		if ( isset( $data['attendee'] ) && 'Yes' === $data['attendee'] ) {
+			$attendees[ $attendee_key ] = $data;
+		}
+	}
+	ksort( $attendees );
+
+	return $attendees;
+}
+
+/**
+ * Function to retrieve and display the list of donors
+ *
+ * @param array $args Array of query arguments to override defaults.
+ */
+function wpcsp_donors_list( $args = array() ) {
+	$defaults = array(
+		'post_type'      => 'wpcsp_donor',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+	);
+
+	$args         = array_merge( $defaults, $args );
+	$donors_query = new WP_Query( $args );
+
+	if ( $donors_query->have_posts() ) {
+		$donors_output = '<div class="wpcsp-donors"><ul>';
+		while ( $donors_query->have_posts() ) {
+			$donors_query->the_post();
+			$donor_company = get_post_meta( get_the_ID(), 'wpcsp_donor_company', true );
+			$donor_city    = get_post_meta( get_the_ID(), 'wpcsp_donor_city', true );
+			$donor_state   = get_post_meta( get_the_ID(), 'wpcsp_donor_state', true );
+			$donor_country = get_post_meta( get_the_ID(), 'wpcsp_donor_country', true );
+
+			$donors_output .= '<li>';
+			$donors_output .= '<span class="donor-name">' . esc_html( get_the_title() );
+			if ( ! empty( $donor_company ) ) {
+				$donors_output .= ', ' . esc_html( $donor_company );
+			}
+			$donors_output .= '</span>';
+
+			if ( ! empty( $donor_city ) || ! empty( $donor_state ) || ! empty( $donor_country ) ) {
+				$donors_output .= '<span class="donor-location">';
+				$location_parts = array_filter( array( $donor_city, $donor_state, $donor_country ) );
+				$donors_output .= implode( ', ', array_map( 'esc_html', $location_parts ) );
+				$donors_output .= '</span>';
+			}
+			$donors_output .= '</li>';
+		}
+		$donors_output .= '</ul></div>';
+		echo wp_kses_post( $donors_output );
+		wp_reset_postdata();
+	}
+}

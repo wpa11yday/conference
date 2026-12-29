@@ -152,10 +152,10 @@ function wpcs_get_captions() {
 		$filename          = get_post_field( 'post_name', $post_id ) . '-' . $key;
 		$chapters          = get_post_field( 'post_name', $post_id ) . '-chapters-' . $key;
 		$year              = gmdate( 'Y', strtotime( get_option( 'wpad_start_time' ) ) );
-		$filepath          = plugin_dir_path( __FILE__ ) . 'assets/captions/' . $year . '/' . $filename . '.vtt';
-		$chapters_filepath = plugin_dir_path( __FILE__ ) . 'assets/captions/' . $year . '/' . $chapters . '.vtt';
-		$file_url          = plugins_url( '/assets/captions/' . $year . '/' . $filename . '.vtt', __FILE__ );
-		$chapters_file_url = plugins_url( '/assets/captions/' . $year . '/' . $chapters . '.vtt', __FILE__ );
+		$filepath          = plugin_dir_path( __DIR__ ) . 'assets/captions/' . $year . '/' . $filename . '.vtt';
+		$chapters_filepath = plugin_dir_path( __DIR__ ) . 'assets/captions/' . $year . '/' . $chapters . '.vtt';
+		$file_url          = plugins_url( '/assets/captions/' . $year . '/' . $filename . '.vtt', __DIR__ );
+		$chapters_file_url = plugins_url( '/assets/captions/' . $year . '/' . $chapters . '.vtt', __DIR__ );
 		global $wp_filesystem;
 		require_once ABSPATH . '/wp-admin/includes/file.php';
 		WP_Filesystem();
